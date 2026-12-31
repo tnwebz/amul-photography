@@ -1,0 +1,84 @@
+import { useEffect, useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ImageGallery } from '@/components/ImageGallery';
+import { SERVICE_META, type ServiceSlug } from '@/data/gallery';
+import { useAdmin } from '@/hooks/useAdmin';
+import { useGallery } from '@/hooks/useGallery';
+import { useSiteAssets } from '@/hooks/useSiteAssets';
+import { CloudinaryUpload } from '@/components/CloudinaryUpload';
+
+const SLUGS: ServiceSlug[] = [
+  'birthday', 'hindu_wedding', 'christian_wedding', 'naming_ceremony',
+  'engagement', 'housewarming', 'puberty', 'aldhi',
+  'reception', 'bangle_ceremony', 'salangai_poojai', 'maternity',
+  'model_shoot', 'gift_items', 'outdoor', 'candid', 'events', 'others', 'candid_videos', 'drone_videos', 'drone_shorts'
+];
+
+export function CategoryGalleryPage() {
+  const { slug } = useParams<{ slug: string }>();
+  const currentSlug = slug || 'outdoor';
+  const { assets } = useSiteAssets();
+  const { isAdmin } = useAdmin();
+
+  // Resolve metadata: checks admin overrides, custom services, built-in metadata, and fallback formatting
+  const meta = useMemo(() => {
+    const custom = assets.customServices?.find((s) => s.slug === currentSlug);
+    const override = assets.serviceDescriptions?.[currentSlug];
+    const base = SLUGS.includes(currentSlug as ServiceSlug)
+      ? SERVICE_META[currentSlug as ServiceSlug]
+      : undefined;
+
+    const title =
+      override?.title ||
+      custom?.title ||
+      base?.title ||
+      currentSlug.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+
+    const description =
+      override?.description ||
+      custom?.description ||
+      base?.description ||
+      'Explore our curated photo collection.';
+
+    return { title, description };
+  }, [currentSlug, assets.customServices, assets.serviceDescriptions]);
+
+  const { images, loading, addImages, removeImage } = useGallery(currentSlug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
+
+  return (
+    <div className="min-h-screen overflow-x-hidden bg-[#FAF6F0]">
+      <header className="sticky top-0 z-40 border-b border-[#770000]/30 bg-[#770000]/95 text-white px-4 py-3 backdrop-blur sm:px-8 sm:py-4 shadow-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+          <Link
+            to="/"
+            className="shrink-0 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-white transition-all hover:bg-white hover:text-[#770000] sm:text-xs sm:tracking-[0.2em]"
+          >
+            ← Back to Home
+          </Link>
+          <h1 className="truncate text-center font-serif text-lg font-bold text-[#FAF6F0] sm:text-2xl">
+            {meta.title}
+          </h1>
+          <span className="w-12 shrink-0 sm:w-20" />
+        </div>
+      </header>
+
+      <div className="px-4 pb-4 pt-8 text-center sm:px-8 sm:pt-10">
+        <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#746A67] sm:text-base">
+          {meta.description}
+        </p>
+      </div>
+
+      {isAdmin && (
+        <div className="mx-auto mt-4 max-w-lg px-4">
+          <CloudinaryUpload onUploadSuccess={addImages} />
+        </div>
+      )}
+
+      <ImageGallery images={images} loading={loading} isAdmin={isAdmin} onDelete={removeImage} />
+    </div>
+  );
+}
