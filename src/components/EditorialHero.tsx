@@ -4,26 +4,27 @@ import { Shield, Menu, X, ChevronLeft, ChevronRight, Camera, Play, Pause, Type }
 import { useAdmin } from "@/hooks/useAdmin";
 import { useSiteAssets, DEFAULT_HERO_SLIDES_TEXT } from "@/hooks/useSiteAssets";
 import { getOptimizedCloudinaryUrl } from "@/lib/cloudinary";
+import { BUSINESS_CONFIG } from "@/config/businessConfig";
 import { AdminUploadModal } from "./AdminUploadModal";
-import { GoldenNavOrnament } from "./GoldenNavOrnament";
 import { HeroTextEditModal } from "./HeroTextEditModal";
 
 const HERO_SLIDES = [
-  { desktopSrc: "/her1.jpg", mobileSrc: "/mer1.jpg", alt: "Photography showcase 1" },
-  { desktopSrc: "/her2.jpg", mobileSrc: "/mer2.jpg", alt: "Photography showcase 2" },
-  { desktopSrc: "/her7.jpg", mobileSrc: "/mer7.jpg", alt: "Photography showcase 3" },
-  { desktopSrc: "/her10.jpg", mobileSrc: "/mer8.jpg", alt: "Photography showcase 4" },
+  { desktopSrc: "", mobileSrc: "", alt: "Amul Photography showcase 1" },
+  { desktopSrc: "", mobileSrc: "", alt: "Amul Photography showcase 2" },
+  { desktopSrc: "", mobileSrc: "", alt: "Amul Photography showcase 3" },
+  { desktopSrc: "", mobileSrc: "", alt: "Amul Photography showcase 4" },
 ];
 
-const SLIDE_DURATION = 5000; // 5 seconds per slide
+const SLIDE_DURATION = 5000;
 
-const SUBTEXT =
-  "There is no such thing as a perfect love story or a perfect wedding.  For exactly this reason, we love doing what we do.";
+const SUBTEXT = BUSINESS_CONFIG.subTagline;
 
 const NAV_LINKS = [
+  { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
   { href: "#services", label: "Services" },
   { href: "#gallery", label: "Gallery" },
+  { href: "#location", label: "Location" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -50,45 +51,52 @@ function useTypewriter(text: string, speed = 24) {
   return { displayed, done };
 }
 
-function CaptureYourHeadline({ text, slideKey }: { text: string; slideKey: number }) {
+function CaptureYourHeadline({
+  text,
+  slideKey,
+  hasImage,
+}: {
+  text: string;
+  slideKey: number;
+  hasImage: boolean;
+}) {
   return (
     <motion.h1
       key={`headline-top-${slideKey}-${text}`}
-      className="text-left font-serif text-[clamp(2.1rem,9.5vw,5.5rem)] font-normal leading-[0.95] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]"
+      className={`text-left font-serif text-[clamp(2.25rem,8.5vw,5.25rem)] font-medium leading-[0.98] tracking-tight ${
+        hasImage
+          ? "text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]"
+          : "text-[#292929]"
+      }`}
       initial={{ opacity: 0, y: 15 }}
-      animate={{
-        opacity: [0, 1, 1, 0.6, 1],
-        y: [15, 0, 0, 0, 0],
-      }}
-      transition={{
-        duration: 5,
-        repeat: Infinity,
-        repeatDelay: 1.5,
-        ease: "easeInOut",
-      }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
     >
       {text}
     </motion.h1>
   );
 }
 
-function MemoriesHeadline({ text, slideKey }: { text: string; slideKey: number }) {
+function MemoriesHeadline({
+  text,
+  slideKey,
+  hasImage,
+}: {
+  text: string;
+  slideKey: number;
+  hasImage: boolean;
+}) {
   return (
     <motion.span
       key={`headline-bot-${slideKey}-${text}`}
-      className="text-left font-serif text-[clamp(1.85rem,8.5vw,4.75rem)] font-normal leading-[0.9] tracking-tight text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] inline-block"
+      className={`text-left font-serif text-[clamp(2rem,7.5vw,4.5rem)] font-normal leading-[0.95] tracking-tight inline-block ${
+        hasImage
+          ? "text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.8)]"
+          : "text-[#E85A0C]"
+      }`}
       initial={{ opacity: 0, y: 12 }}
-      animate={{
-        opacity: [0, 1, 1, 0.6, 1],
-        y: [12, 0, 0, 0, 0],
-      }}
-      transition={{
-        duration: 5,
-        delay: 0.35,
-        repeat: Infinity,
-        repeatDelay: 1.5,
-        ease: "easeInOut",
-      }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
       {text}
     </motion.span>
@@ -99,62 +107,82 @@ function TypewriterBlock({
   subtext,
   headlineBottom,
   slideKey,
+  hasImage,
 }: {
   subtext: string;
   headlineBottom: string;
   slideKey: number;
+  hasImage: boolean;
 }) {
   const { displayed, done } = useTypewriter(subtext, 24);
 
   return (
-    <div className="mt-3.5 flex flex-col gap-3 sm:mt-6 md:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-10 text-left">
-      <p className="max-w-full text-xs leading-relaxed text-zinc-100 sm:max-w-md sm:text-[15px] drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)]">
+    <div className="mt-4 flex flex-col gap-4 sm:mt-6 md:mt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start lg:gap-12 text-left">
+      <p
+        className={`max-w-full text-sm leading-relaxed sm:max-w-md sm:text-base ${
+          hasImage
+            ? "text-zinc-100 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)]"
+            : "text-[#5C5B57]"
+        }`}
+      >
         {displayed}
         <span
-          className={`ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[2px] bg-zinc-300 ${
-            done ? "animate-blink" : ""
-          }`}
+          className={`ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[2px] ${
+            hasImage ? "bg-zinc-200" : "bg-[#E85A0C]"
+          } ${done ? "animate-blink" : ""}`}
           aria-hidden="true"
         />
       </p>
-      <div className="pt-0.5 lg:pt-[0.2em] text-left">
-        <MemoriesHeadline text={headlineBottom} slideKey={slideKey} />
+      <div className="pt-0.5 lg:pt-[0.15em] text-left">
+        <MemoriesHeadline text={headlineBottom} slideKey={slideKey} hasImage={hasImage} />
       </div>
     </div>
   );
 }
 
-// No ScaledImageGallery needed — hero background now auto-slides
-
-/* ── Shield Admin Gate ── */
-function ShieldAdminButton({ className }: { className?: string }) {
+/* ── Navbar Logo Triple-Click Admin Gate ── */
+function BrandLogoAdminTrigger() {
   const { isAdmin, login, logout } = useAdmin();
   const clickCountRef = useRef(0);
   const timerRef = useRef<number | null>(null);
   const [showPasswordInput, setShowPasswordInput] = useState(false);
   const [password, setPassword] = useState("");
 
-  const handleShieldClick = useCallback(() => {
-    if (isAdmin) {
-      logout();
-      return;
-    }
+  const handleLogoClick = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
 
-    clickCountRef.current += 1;
+      if (isAdmin) {
+        clickCountRef.current += 1;
+        if (timerRef.current) window.clearTimeout(timerRef.current);
+        if (clickCountRef.current >= 3) {
+          clickCountRef.current = 0;
+          logout();
+        } else {
+          timerRef.current = window.setTimeout(() => {
+            clickCountRef.current = 0;
+          }, 1500);
+        }
+        return;
+      }
 
-    if (timerRef.current) {
-      window.clearTimeout(timerRef.current);
-    }
+      clickCountRef.current += 1;
 
-    if (clickCountRef.current >= 3) {
-      clickCountRef.current = 0;
-      setShowPasswordInput(true);
-    } else {
-      timerRef.current = window.setTimeout(() => {
+      if (timerRef.current) {
+        window.clearTimeout(timerRef.current);
+      }
+
+      if (clickCountRef.current >= 3) {
         clickCountRef.current = 0;
-      }, 1500);
-    }
-  }, [isAdmin, logout]);
+        setShowPasswordInput(true);
+      } else {
+        timerRef.current = window.setTimeout(() => {
+          clickCountRef.current = 0;
+        }, 1500);
+      }
+    },
+    [isAdmin, logout]
+  );
 
   const handlePasswordSubmit = () => {
     const success = login(password);
@@ -171,25 +199,34 @@ function ShieldAdminButton({ className }: { className?: string }) {
     <>
       <button
         type="button"
-        onClick={handleShieldClick}
-        className={`group relative transition-all ${className ?? ""}`}
-        title={isAdmin ? "Admin active — click to logout" : ""}
+        onClick={handleLogoClick}
+        className="relative flex items-center gap-2.5 sm:gap-3 shrink-0 group cursor-pointer focus:outline-none select-none"
+        title={isAdmin ? "Admin active — triple-click logo to logout" : BUSINESS_CONFIG.businessName}
       >
-        <Shield
-          className={`h-4 w-4 transition-colors ${
-            isAdmin ? "text-[#530000]" : "text-zinc-400 hover:text-white"
-          }`}
-        />
-        {isAdmin && (
-          <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#530000]" />
-        )}
+        <div className="relative">
+          <img
+            src={BUSINESS_CONFIG.logoPath}
+            alt={`${BUSINESS_CONFIG.businessName} Logo`}
+            className="h-10 w-auto sm:h-12 lg:h-13 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
+            draggable={false}
+          />
+          {isAdmin && (
+            <span
+              className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-[#E85A0C] ring-2 ring-[#FAF9F6]"
+              aria-label="Admin mode active"
+            />
+          )}
+        </div>
+        <span className="font-serif text-sm sm:text-base lg:text-lg font-bold tracking-wider text-[#292929] uppercase whitespace-nowrap">
+          {BUSINESS_CONFIG.businessName}
+        </span>
       </button>
 
       {/* Password modal */}
       <AnimatePresence>
         {showPasswordInput && (
           <motion.div
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -199,7 +236,7 @@ function ShieldAdminButton({ className }: { className?: string }) {
             }}
           >
             <motion.div
-              className="mx-4 w-full max-w-sm rounded-xl bg-[#FAF6F0] border border-[#dbbc80] p-8 shadow-2xl"
+              className="mx-4 w-full max-w-sm rounded-2xl bg-[#FAF9F6] border border-[#AEAEAA]/50 p-8 shadow-2xl"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
@@ -207,16 +244,18 @@ function ShieldAdminButton({ className }: { className?: string }) {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="mb-6 flex items-center gap-3">
-                <Shield className="h-5 w-5 text-[#530000]" />
-                <h3 className="font-serif text-lg font-bold text-[#241F20]">Admin Access</h3>
+                <Shield className="h-5 w-5 text-[#E85A0C]" />
+                <h3 className="font-serif text-xl font-bold text-[#292929]">
+                  {BUSINESS_CONFIG.businessName} Admin
+                </h3>
               </div>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && handlePasswordSubmit()}
-                placeholder="Enter password"
-                className="w-full rounded-lg border border-[#dbbc80] bg-white px-4 py-3 text-sm text-[#241F20] placeholder:text-[#746A67] focus:border-[#530000] focus:outline-none focus:ring-1 focus:ring-[#530000]"
+                placeholder="Enter admin password"
+                className="w-full rounded-lg border border-[#AEAEAA]/60 bg-white px-4 py-3 text-sm text-[#292929] placeholder:text-[#5C5B57] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C]"
                 autoFocus
               />
               <div className="mt-4 flex gap-3">
@@ -226,14 +265,14 @@ function ShieldAdminButton({ className }: { className?: string }) {
                     setShowPasswordInput(false);
                     setPassword("");
                   }}
-                  className="flex-1 rounded-lg border border-[#dbbc80] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#746A67] transition-colors hover:bg-white"
+                  className="flex-1 rounded-lg border border-[#AEAEAA]/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#5C5B57] transition-colors hover:bg-white cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handlePasswordSubmit}
-                  className="flex-1 rounded-lg bg-[#530000] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#530000]"
+                  className="flex-1 rounded-lg bg-[#E85A0C] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#cf4e08] cursor-pointer"
                 >
                   Unlock
                 </button>
@@ -254,9 +293,10 @@ export function EditorialHero() {
   const [textModalOpen, setTextModalOpen] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const { isAdmin } = useAdmin();
-  const { assets, updateHeroSlide, updateHeroSlideText, resetHeroSlideText, resetAsset } = useSiteAssets();
+  const { assets, updateHeroSlide, updateHeroSlideText, resetHeroSlideText, resetAsset } =
+    useSiteAssets();
 
-  // Auto-advance slideshow (freezes completely when modal is open or admin pauses)
+  // Auto-advance slideshow
   useEffect(() => {
     if (slideModalOpen || textModalOpen || isPaused) return;
 
@@ -293,10 +333,16 @@ export function EditorialHero() {
     year: "numeric",
   });
 
-  const rawDesktopSrc = assets.heroSlides?.[currentSlide] || HERO_SLIDES[currentSlide]?.desktopSrc;
-  const rawMobileSrc = assets.heroSlides?.[currentSlide] || HERO_SLIDES[currentSlide]?.mobileSrc;
-  const activeDesktopSrc = getOptimizedCloudinaryUrl(rawDesktopSrc, 'FULLSCREEN');
-  const activeMobileSrc = getOptimizedCloudinaryUrl(rawMobileSrc, { width: 768 });
+  const rawDesktopSrc = assets.heroSlides?.[currentSlide] || "";
+  const rawMobileSrc =
+    assets.heroSlidesMobile?.[currentSlide] || assets.heroSlides?.[currentSlide] || "";
+  const activeDesktopSrc = rawDesktopSrc
+    ? getOptimizedCloudinaryUrl(rawDesktopSrc, "FULLSCREEN")
+    : "";
+  const activeMobileSrc = rawMobileSrc
+    ? getOptimizedCloudinaryUrl(rawMobileSrc, { width: 768 })
+    : "";
+  const hasActiveImage = Boolean(activeDesktopSrc || activeMobileSrc);
 
   // Compute active text for current slide
   const currentSlideText =
@@ -304,8 +350,8 @@ export function EditorialHero() {
     DEFAULT_HERO_SLIDES_TEXT[currentSlide] ||
     DEFAULT_HERO_SLIDES_TEXT[0];
 
-  const headlineTop = currentSlideText.headlineTop || "Capture your";
-  const headlineBottom = currentSlideText.headlineBottom || "memories";
+  const headlineTop = currentSlideText.headlineTop || "Every Frame,";
+  const headlineBottom = currentSlideText.headlineBottom || "A Forever Memory";
   const subtext = currentSlideText.subtext || SUBTEXT;
 
   const [isMobileScreen, setIsMobileScreen] = useState(false);
@@ -319,61 +365,76 @@ export function EditorialHero() {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Prepare slides list with current images for the selection modal
-  const heroSlideItems = HERO_SLIDES.map((slide, idx) => ({
+  const heroSlideItems = HERO_SLIDES.map((_slide, idx) => ({
     index: idx,
     slug: `slide_${idx + 1}`,
     label: `Slide ${idx + 1}`,
     imageUrl: getOptimizedCloudinaryUrl(
       isMobileScreen
-        ? assets.heroSlidesMobile?.[idx] || assets.heroSlides?.[idx] || slide.mobileSrc
-        : assets.heroSlides?.[idx] || slide.desktopSrc,
-      'THUMBNAIL'
+        ? assets.heroSlidesMobile?.[idx] || assets.heroSlides?.[idx] || ""
+        : assets.heroSlides?.[idx] || "",
+      "THUMBNAIL"
     ),
   }));
 
   const editingSlideImg = isMobileScreen
-    ? assets.heroSlidesMobile?.[editSlideIndex] || assets.heroSlides?.[editSlideIndex] || HERO_SLIDES[editSlideIndex]?.mobileSrc
-    : assets.heroSlides?.[editSlideIndex] || HERO_SLIDES[editSlideIndex]?.desktopSrc;
+    ? assets.heroSlidesMobile?.[editSlideIndex] || assets.heroSlides?.[editSlideIndex] || ""
+    : assets.heroSlides?.[editSlideIndex] || "";
 
   return (
-    <section className="relative min-h-[100dvh] overflow-hidden">
-      {/* ── Auto-sliding Background Carousel ── */}
-      <AnimatePresence mode="popLayout">
-        <motion.div
-          key={currentSlide}
-          className="absolute inset-0 z-0 h-full w-full"
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <picture className="absolute inset-0 block h-full w-full">
-            <source
-              media="(max-width: 639px)"
-              srcSet={activeMobileSrc}
-            />
-            <img
-              src={activeDesktopSrc}
-              alt={HERO_SLIDES[currentSlide]?.alt ?? "Photography showcase"}
-              className="h-full w-full object-cover object-center"
-              draggable={false}
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </picture>
-        </motion.div>
-      </AnimatePresence>
+    <section
+      id="home"
+      className={`relative min-h-[100dvh] overflow-hidden ${
+        hasActiveImage ? "bg-[#292929]" : "texture-crushed-paper"
+      }`}
+    >
+      {/* Subtle studio illumination glow on empty-media white texture hero */}
+      {!hasActiveImage && (
+        <div
+          className="pointer-events-none absolute inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(circle at top center, rgba(232, 90, 12, 0.05) 0%, transparent 65%)",
+          }}
+        />
+      )}
 
-      {/* Admin Change Hero Slide Toolbar with Direct Slide Selector, Pause Button & Edit Text Button */}
+      {/* ── Auto-sliding Background Carousel when images are uploaded ── */}
+      {hasActiveImage && (
+        <AnimatePresence mode="popLayout">
+          <motion.div
+            key={currentSlide}
+            className="absolute inset-0 z-0 h-full w-full"
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <picture className="absolute inset-0 block h-full w-full">
+              {activeMobileSrc && (
+                <source media="(max-width: 639px)" srcSet={activeMobileSrc} />
+              )}
+              <img
+                src={activeDesktopSrc || activeMobileSrc}
+                alt={HERO_SLIDES[currentSlide]?.alt ?? "Amul Photography showcase"}
+                className="h-full w-full object-cover object-center"
+                draggable={false}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+          </motion.div>
+        </AnimatePresence>
+      )}
+
+      {/* Admin Change Hero Slide Toolbar */}
       {isAdmin && (
-        <div className="absolute top-20 right-3 sm:right-8 z-40 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#770000]/60 bg-[#770000]/95 p-1.5 sm:p-2 text-white shadow-2xl backdrop-blur-md">
-          {/* Pause / Play Toggle */}
+        <div className="absolute top-20 right-3 sm:right-8 z-40 flex flex-wrap items-center gap-1.5 rounded-2xl border border-[#AEAEAA]/40 bg-[#FAF9F6]/95 p-1.5 sm:p-2 text-[#292929] shadow-xl backdrop-blur-md">
           <button
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 text-[#DCC9B6] hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#F0EAE2] text-[#292929] hover:bg-[#E85A0C] hover:text-white transition-colors cursor-pointer"
             title={isPaused ? "Resume auto slideshow" : "Pause slideshow to edit"}
           >
             {isPaused ? (
@@ -383,7 +444,6 @@ export function EditorialHero() {
             )}
           </button>
 
-          {/* Slide Selector Buttons */}
           <div className="flex items-center gap-1">
             {HERO_SLIDES.map((_, idx) => (
               <button
@@ -392,38 +452,37 @@ export function EditorialHero() {
                 onClick={() => handleOpenSlideModal(idx)}
                 className={`flex items-center gap-1 rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all cursor-pointer ${
                   currentSlide === idx
-                    ? "bg-[#770000] text-white shadow-md border border-[#DCC9B6]/40 ring-1 ring-[#DCC9B6]/50"
-                    : "bg-white/5 text-zinc-300 hover:bg-white/15 hover:text-white"
+                    ? "bg-[#E85A0C] text-white shadow-sm"
+                    : "bg-[#F0EAE2] text-[#292929] hover:bg-[#E85A0C]/15"
                 }`}
-                title={`Select and Change Slide ${idx + 1} Image (${isMobileScreen ? 'Portrait' : 'Landscape'})`}
+                title={`Select and Change Slide ${idx + 1} Image (${isMobileScreen ? "Portrait" : "Landscape"})`}
               >
                 <span>Slide {idx + 1}</span>
-                <Camera className="h-2.5 w-2.5 text-[#DCC9B6]" />
+                <Camera className="h-2.5 w-2.5" />
               </button>
             ))}
           </div>
 
-          {/* Dedicated Edit Slide Text Button */}
           <button
             type="button"
             onClick={() => {
               setIsPaused(true);
               setTextModalOpen(true);
             }}
-            className="flex items-center gap-1 rounded-lg bg-[#FAF6F0] px-3 py-1 text-[11px] font-bold text-[#770000] hover:bg-white transition-all shadow-md cursor-pointer ml-1"
+            className="flex items-center gap-1 rounded-lg border border-[#AEAEAA]/50 bg-white px-3 py-1 text-[11px] font-bold text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C] transition-all cursor-pointer ml-1"
             title="Customize text/headline for each slide"
           >
-            <Type className="h-3 w-3 text-[#770000]" />
+            <Type className="h-3 w-3" />
             <span>Edit Text</span>
           </button>
         </div>
       )}
 
-      {/* Admin Upload Modal for Hero with Slide Selection */}
+      {/* Admin Upload Modal for Hero */}
       <AdminUploadModal
         isOpen={slideModalOpen}
         onClose={() => setSlideModalOpen(false)}
-        title={`Change Hero Slide ${editSlideIndex + 1} (${isMobileScreen ? 'Mobile Portrait' : 'Desktop Landscape'})`}
+        title={`Change Hero Slide ${editSlideIndex + 1} (${isMobileScreen ? "Mobile Portrait" : "Desktop Landscape"})`}
         subtitle={
           isMobileScreen
             ? "Mobile View: Upload a vertical (portrait) photo (Height > Width)."
@@ -432,10 +491,10 @@ export function EditorialHero() {
         currentImageUrl={editingSlideImg}
         slides={heroSlideItems}
         currentSlideIndex={editSlideIndex}
-        aspectRatioConstraint={isMobileScreen ? 'portrait-only' : 'landscape-only'}
+        aspectRatioConstraint={isMobileScreen ? "portrait-only" : "landscape-only"}
         onSelectSlide={handleSelectSlideInModal}
         onUploadSuccess={(url) => updateHeroSlide(editSlideIndex, url, isMobileScreen)}
-        onResetToDefault={() => resetAsset('heroSlides', editSlideIndex)}
+        onResetToDefault={() => resetAsset("heroSlides", editSlideIndex)}
       />
 
       {/* Hero Slide Text Customization Modal */}
@@ -451,89 +510,82 @@ export function EditorialHero() {
         onReset={(idx) => resetHeroSlideText(idx)}
       />
 
-      {/* Light subtle overlay for maximum image clarity & text contrast (with mobile bottom gradient enhancement) */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/85 via-black/35 to-black/10 sm:from-black/50 sm:via-black/20 sm:to-black/10" aria-hidden="true" />
+      {/* Subtle scrim only when hero photography is present */}
+      {hasActiveImage && (
+        <div
+          className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/30 to-black/15 sm:from-black/50 sm:via-black/20 sm:to-black/10"
+          aria-hidden="true"
+        />
+      )}
 
       {/* Floating Side Arrow Controls for Hero Carousel */}
       <button
         type="button"
         onClick={handlePrevSlide}
-        className="pointer-events-auto absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-30 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all hover:bg-[#530000] hover:scale-110 active:scale-95 shadow-xl"
+        className={`pointer-events-auto absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:scale-105 active:scale-95 shadow-sm cursor-pointer ${
+          hasActiveImage
+            ? "border-white/25 bg-black/35 text-white hover:bg-[#E85A0C]"
+            : "border-[#AEAEAA]/50 bg-[#FAF9F6]/85 text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C]"
+        }`}
         aria-label="Previous slide"
       >
-        <ChevronLeft className="h-4 w-4 sm:h-6 sm:w-6" />
+        <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
       <button
         type="button"
         onClick={handleNextSlide}
-        className="pointer-events-auto absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-30 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-md transition-all hover:bg-[#530000] hover:scale-110 active:scale-95 shadow-xl"
+        className={`pointer-events-auto absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all hover:scale-105 active:scale-95 shadow-sm cursor-pointer ${
+          hasActiveImage
+            ? "border-white/25 bg-black/35 text-white hover:bg-[#E85A0C]"
+            : "border-[#AEAEAA]/50 bg-[#FAF9F6]/85 text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C]"
+        }`}
         aria-label="Next slide"
       >
-        <ChevronRight className="h-4 w-4 sm:h-6 sm:w-6" />
+        <ChevronRight className="h-4 w-4 sm:h-5 sm:w-5" />
       </button>
 
       <div className="relative z-10 flex min-h-[100dvh] flex-col">
-        {/* ── Sticky Dark Maroon (#530000) Navbar ── */}
-        <header className="sticky top-0 z-50 border-b border-[#530000]/30 bg-[#530000]/95 shadow-md backdrop-blur-lg overflow-visible">
-          <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-1 sm:px-8 sm:py-1.5 lg:px-14 overflow-visible">
-            {/* Golden Hanging Knot Ornaments (Framing extreme left & right) */}
-            <GoldenNavOrnament side="left" />
-            <GoldenNavOrnament side="right" />
-
+        {/* ── Sticky Soft Paper Luxury Navbar ── */}
+        <header className="sticky top-0 z-50 border-b border-[#AEAEAA]/30 bg-[#FAF9F6]/90 shadow-[0_4px_20px_rgba(0,0,0,0.03)] backdrop-blur-md">
+          <div className="relative mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-8 sm:py-2.5 lg:px-14">
             <div className="flex items-center gap-3">
-              {/* Shield — left corner, desktop only */}
-              <div className="hidden md:block">
-                <ShieldAdminButton />
-              </div>
-              {/* Brand: Logo & Text */}
-              <a href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
-                <img
-                  src="/logo2.png"
-                  alt="Alpha stories studio Logo"
-                  className="h-9 w-9 sm:h-11 sm:w-11 lg:h-12 lg:w-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
-                  draggable={false}
-                />
-                {/* Styled warm beige text to the right of the logo */}
-                <span className="font-serif text-xs sm:text-sm lg:text-base font-extrabold tracking-wider text-[#FAF6F0] drop-shadow-sm uppercase whitespace-nowrap">
-                  Alpha stories studio
-                </span>
-              </a>
+              <BrandLogoAdminTrigger />
             </div>
 
-            {/* Desktop nav links — centered */}
-            <nav className="hidden items-center gap-8 text-xs font-medium uppercase tracking-[0.15em] text-[#dbbc80] md:flex">
+            {/* Desktop nav links */}
+            <nav className="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.15em] text-[#292929] md:flex">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="transition-colors hover:text-white"
+                  className="relative py-1 transition-colors hover:text-[#E85A0C] after:absolute after:bottom-0 after:left-0 after:h-[1.5px] after:w-0 after:bg-[#E85A0C] after:transition-all after:duration-300 hover:after:w-full"
                 >
                   {link.label}
                 </a>
               ))}
             </nav>
 
-            {/* Desktop: Get in touch */}
+            {/* Desktop: Enquire Now CTA */}
             <div className="hidden items-center gap-3 md:flex">
               <a
                 href="#contact"
-                className="shrink-0 rounded-full bg-[#530000] px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-white border border-[#dbbc80]/30 transition-all hover:bg-[#530000]/80 hover:shadow-lg sm:text-xs"
+                className="texture-orange-suede shrink-0 rounded-full px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-white shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
               >
-                Get in touch
+                Enquire Now
               </a>
             </div>
 
             {/* Mobile: Hamburger toggle */}
             <button
               type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-md border border-[#530000]/40 bg-[#530000] text-[#FAF6F0] md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-md border border-[#AEAEAA]/50 bg-white text-[#292929] md:hidden"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle mobile menu"
             >
               {mobileMenuOpen ? (
-                <X className="h-5 w-5 text-[#FAF6F0]" />
+                <X className="h-5 w-5 text-[#292929]" />
               ) : (
-                <Menu className="h-5 w-5 text-[#FAF6F0]" />
+                <Menu className="h-5 w-5 text-[#292929]" />
               )}
             </button>
           </div>
@@ -546,14 +598,14 @@ export function EditorialHero() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden border-t border-[#530000]/30 bg-[#530000]/98 text-white backdrop-blur-lg md:hidden"
+                className="overflow-hidden border-t border-[#AEAEAA]/30 bg-[#FAF9F6] text-[#292929] md:hidden"
               >
                 <div className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
                   {NAV_LINKS.map((link) => (
                     <a
                       key={link.href}
                       href={link.href}
-                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#FAF6F0] transition-colors hover:bg-[#530000]/40 hover:text-white"
+                      className="rounded-lg px-3 py-2.5 text-sm font-medium text-[#292929] transition-colors hover:bg-[#F0EAE2] hover:text-[#E85A0C]"
                       onClick={() => setMobileMenuOpen(false)}
                     >
                       {link.label}
@@ -561,42 +613,77 @@ export function EditorialHero() {
                   ))}
                   <a
                     href="#contact"
-                    className="mt-2 rounded-full bg-[#530000] px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-white border border-[#dbbc80]/30"
+                    className="texture-orange-suede mt-2 rounded-full px-5 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-white shadow-sm"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Get in touch
+                    Enquire Now
                   </a>
-                  {/* Shield icon — hidden admin trigger */}
-                  <div className="mt-2 border-t border-[#530000]/30 pt-3">
-                    <div className="flex items-center gap-2 px-3">
-                      <ShieldAdminButton />
-                    </div>
-                  </div>
                 </div>
               </motion.nav>
             )}
           </AnimatePresence>
         </header>
 
-        {/* ── Main Hero Text Container: Mobile Bottom-Left Aligned, Desktop Centered ── */}
-        <div className="flex flex-1 flex-col justify-end pb-8 pt-16 sm:justify-center sm:py-16 sm:pb-16 lg:px-14 lg:py-24 px-4 sm:px-8">
+        {/* ── Main Hero Content ── */}
+        <div className="flex flex-1 flex-col justify-center py-14 sm:py-20 lg:px-14 lg:py-24 px-4 sm:px-8">
           <div className="mx-auto w-full max-w-7xl text-left">
-            <CaptureYourHeadline text={headlineTop} slideKey={currentSlide} />
+            <CaptureYourHeadline
+              text={headlineTop}
+              slideKey={currentSlide}
+              hasImage={hasActiveImage}
+            />
             <TypewriterBlock
               subtext={subtext}
               headlineBottom={headlineBottom}
               slideKey={currentSlide}
+              hasImage={hasActiveImage}
             />
+
+            {/* Primary Hero CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="#gallery"
+                className={`rounded-full border px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] transition-all hover:-translate-y-0.5 ${
+                  hasActiveImage
+                    ? "border-white/50 bg-white/15 text-white backdrop-blur-md hover:bg-white hover:text-[#292929]"
+                    : "border-[#292929]/30 bg-white text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C]"
+                }`}
+              >
+                Explore Our Work
+              </a>
+              <a
+                href="#contact"
+                className="texture-orange-suede rounded-full px-7 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-sm transition-all hover:shadow-md hover:-translate-y-0.5"
+              >
+                Enquire Now
+              </a>
+            </div>
+
+            {/* Subtle empty-media editorial note when no hero images are uploaded yet */}
+            {!hasActiveImage && (
+              <div className="mt-8 inline-flex items-center gap-2.5 rounded-xl border border-dashed border-[#AEAEAA]/60 bg-white/70 px-4 py-2.5 text-xs text-[#5C5B57]">
+                <Camera className="h-4 w-4 text-[#E85A0C]" />
+                <span>
+                  {isAdmin
+                    ? "Admin: Use Slide 1–4 controls above to upload Amul Photography hero visuals."
+                    : "Curated Amul Photography portfolio visuals coming soon."}
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
         <footer className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 pb-6 sm:px-8 lg:px-14">
-          {/* Slide indicators with Next & Prev Arrow Controls */}
+          {/* Slide indicators */}
           <div className="flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={handlePrevSlide}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-sm transition-all hover:bg-white hover:text-black hover:scale-110 active:scale-95 sm:h-8 sm:w-8"
+              className={`flex h-7 w-7 items-center justify-center rounded-full border transition-all hover:scale-110 active:scale-95 sm:h-8 sm:w-8 cursor-pointer ${
+                hasActiveImage
+                  ? "border-white/30 bg-black/35 text-white hover:bg-white hover:text-[#292929]"
+                  : "border-[#AEAEAA]/50 bg-white/80 text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C]"
+              }`}
               aria-label="Previous slide"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -606,10 +693,14 @@ export function EditorialHero() {
                 <button
                   key={i}
                   onClick={() => setCurrentSlide(i)}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${
+                  className={`h-1.5 rounded-full transition-all duration-500 cursor-pointer ${
                     i === currentSlide
-                      ? "w-8 bg-[#FAF6F0]"
-                      : "w-3 bg-white/40 hover:bg-white/60"
+                      ? hasActiveImage
+                        ? "w-8 bg-white"
+                        : "w-8 bg-[#E85A0C]"
+                      : hasActiveImage
+                      ? "w-3 bg-white/40 hover:bg-white/60"
+                      : "w-3 bg-[#AEAEAA]/60 hover:bg-[#AEAEAA]"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -618,44 +709,40 @@ export function EditorialHero() {
             <button
               type="button"
               onClick={handleNextSlide}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/30 bg-black/40 text-white backdrop-blur-sm transition-all hover:bg-[#530000] hover:text-white hover:scale-110 active:scale-95 sm:h-8 sm:w-8"
+              className={`flex h-7 w-7 items-center justify-center rounded-full border transition-all hover:scale-110 active:scale-95 sm:h-8 sm:w-8 cursor-pointer ${
+                hasActiveImage
+                  ? "border-white/30 bg-black/35 text-white hover:bg-[#E85A0C]"
+                  : "border-[#AEAEAA]/50 bg-white/80 text-[#292929] hover:border-[#E85A0C] hover:text-[#E85A0C]"
+              }`}
               aria-label="Next slide"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-            <div className="text-[10px] leading-relaxed text-zinc-300 sm:text-[11px]">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div
+              className={`text-[10px] leading-relaxed sm:text-[11px] ${
+                hasActiveImage ? "text-zinc-200" : "text-[#5C5B57]"
+              }`}
+            >
               <p>{today}</p>
-              <p className="mt-1 text-white">Creative direction</p>
+              <p className={hasActiveImage ? "mt-0.5 text-white" : "mt-0.5 text-[#292929] font-medium"}>
+                {BUSINESS_CONFIG.businessName} &middot; {BUSINESS_CONFIG.ownerName}
+              </p>
             </div>
-            <div className="flex flex-wrap gap-4 text-[10px] font-semibold uppercase tracking-[0.12em] text-white sm:gap-6 sm:text-[11px] sm:tracking-[0.15em]">
-              <a
-                href="https://www.facebook.com/velan.shan"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#dbbc80] transition-colors"
-              >
-                Facebook
-              </a>
-              <a
-                href="https://www.instagram.com/stories_by_alpha?stkn=MW0zMGY5eXUweDYwYg%3D%3D&utm_source=qr"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#dbbc80] transition-colors"
-              >
-                Instagram
-              </a>
-              <a
-                href="https://jsdl.in/DT-99IIIAYQA6Q"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-white text-[#dbbc80] transition-colors"
-              >
-                Justdial
-              </a>
-            </div>
+            <a
+              href={BUSINESS_CONFIG.instagramHref}
+              target="_blank"
+              rel="noreferrer"
+              className={`text-[11px] font-semibold uppercase tracking-[0.15em] transition-colors ${
+                hasActiveImage
+                  ? "text-white hover:text-[#FF9A00]"
+                  : "text-[#292929] hover:text-[#E85A0C]"
+              }`}
+            >
+              {BUSINESS_CONFIG.instagramHandle}
+            </a>
           </div>
         </footer>
       </div>

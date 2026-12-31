@@ -171,22 +171,22 @@ export function AboutEditModal({
   };
 
   return (
-    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#292929]/55 p-3 sm:p-4 backdrop-blur-md animate-fade-in">
       <div
-        className="relative flex flex-col w-full max-w-2xl max-h-[92vh] overflow-hidden rounded-2xl border border-[#530000]/50 bg-[#241318] text-[#FAF6F0] shadow-2xl"
+        className="relative flex flex-col w-full max-w-2xl max-h-[92vh] overflow-hidden rounded-2xl border border-[#AEAEAA]/50 bg-[#F0EAE2] text-[#292929] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-[#530000]/40 bg-[#1D0F13] px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-3 border-b border-[#AEAEAA]/40 bg-[#FAF9F6] px-5 py-4 sm:px-6">
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#530000]/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#dbbc80]">
-              <Sparkles className="h-3 w-3 text-[#dbbc80]" />
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E85A0C]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E85A0C]">
+              <Sparkles className="h-3 w-3 text-[#E85A0C]" />
               <span>Admin About Us Manager</span>
             </div>
-            <h3 className="mt-1 font-serif text-lg font-bold text-[#FAF6F0] sm:text-xl">
+            <h3 className="mt-1 font-serif text-lg font-bold text-[#292929] sm:text-xl">
               Team & Visionary Boxes
             </h3>
-            <p className="text-xs text-[#dbbc80]/70 mt-0.5">
+            <p className="text-xs text-[#E85A0C]/70 mt-0.5">
               Add new team profile boxes, delete boxes, or upload photos & edit stories.
             </p>
           </div>
@@ -194,7 +194,7 @@ export function AboutEditModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full bg-white/10 p-2 text-zinc-300 hover:bg-white/20 hover:text-white transition-colors cursor-pointer"
+            className="rounded-full bg-[#F0EAE2] p-2 text-[#292929] hover:bg-[#E85A0C] hover:text-white transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -202,17 +202,17 @@ export function AboutEditModal({
         </div>
 
         {/* Mode Switcher Tabs */}
-        <div className="flex items-center border-b border-[#530000]/30 bg-[#170B0F] px-5 pt-3 gap-2">
+        <div className="flex items-center border-b border-[#AEAEAA]/30 bg-[#FAF9F6] px-5 pt-3 gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('edit')}
             className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all cursor-pointer ${
               activeTab === 'edit'
-                ? 'bg-[#241318] text-[#FAF6F0] border-t-2 border-[#dbbc80] shadow-sm'
-                : 'text-[#dbbc80]/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#F0EAE2] text-[#292929] border-t-2 border-[#E85A0C] shadow-sm'
+                : 'text-[#E85A0C]/70 hover:text-[#292929] hover:bg-white/60'
             }`}
           >
-            <Edit3 className="h-3.5 w-3.5 text-[#dbbc80]" />
+            <Edit3 className="h-3.5 w-3.5 text-[#E85A0C]" />
             <span>Edit Boxes ({cards.length})</span>
           </button>
 
@@ -221,8 +221,8 @@ export function AboutEditModal({
             onClick={() => setActiveTab('add')}
             className={`flex items-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all cursor-pointer ${
               activeTab === 'add'
-                ? 'bg-[#241318] text-[#FAF6F0] border-t-2 border-[#dbbc80] shadow-sm'
-                : 'text-[#dbbc80]/70 hover:text-white hover:bg-white/5'
+                ? 'bg-[#F0EAE2] text-[#292929] border-t-2 border-[#E85A0C] shadow-sm'
+                : 'text-[#E85A0C]/70 hover:text-[#292929] hover:bg-white/60'
             }`}
           >
             <Plus className="h-3.5 w-3.5 text-emerald-400" />
@@ -234,9 +234,9 @@ export function AboutEditModal({
         {activeTab === 'edit' && (
           <>
             {/* Box Navigation Tabs Bar */}
-            <div className="border-b border-[#530000]/30 bg-[#1a0c11] px-4 py-2.5 sm:px-6">
+            <div className="border-b border-[#AEAEAA]/30 bg-[#F0EAE2] px-4 py-2.5 sm:px-6">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
                   Select Box to Edit:
                 </span>
                 <button
@@ -261,14 +261,14 @@ export function AboutEditModal({
                       onClick={() => setSelectedBoxIndex(idx)}
                       className={`group relative flex-shrink-0 flex flex-col items-center justify-center rounded-xl px-3 py-1.5 min-w-[75px] text-center transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-2 border-[#dbbc80] bg-[#530000] text-white shadow-lg ring-1 ring-[#dbbc80]/60 scale-[1.02]'
-                          : 'border border-white/10 bg-black/40 text-zinc-400 hover:border-white/20 hover:bg-black/60 hover:text-white'
+                          ? 'border-2 border-[#E85A0C] bg-[#E85A0C] text-white shadow-lg ring-1 ring-[#E85A0C]/40 scale-[1.02]'
+                          : 'border border-[#AEAEAA]/35 bg-white text-[#5C5B57] hover:border-[#AEAEAA]/45 hover:bg-[#F0EAE2] hover:text-[#292929]'
                       }`}
                     >
                       <span className="text-[10px] font-bold uppercase tracking-wider">
                         Box {idx + 1}
                       </span>
-                      <span className="truncate max-w-[80px] text-[11px] font-medium text-[#FAF6F0] mt-0.5">
+                      <span className="truncate max-w-[80px] text-[11px] font-medium text-[#292929] mt-0.5">
                         {card.name ? card.name : <span className="italic opacity-60">(Empty)</span>}
                       </span>
                       {hasContent && (
@@ -283,12 +283,12 @@ export function AboutEditModal({
             {/* Scrollable Form Content */}
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
               {/* Active Box Indicator & Actions */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#AEAEAA]/35 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#530000] text-xs font-bold text-white">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#E85A0C] text-xs font-bold text-white">
                     {selectedBoxIndex + 1}
                   </span>
-                  <span className="text-sm font-semibold text-[#FAF6F0]">
+                  <span className="text-sm font-semibold text-[#292929]">
                     Editing Box {selectedBoxIndex + 1}{' '}
                     {formData.name ? `— "${formData.name}"` : '(Currently Empty)'}
                   </span>
@@ -312,7 +312,7 @@ export function AboutEditModal({
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="flex items-center gap-1.5 rounded-lg border border-white/10 px-2.5 py-1 text-xs text-zinc-400 transition-colors hover:border-white/20 hover:text-white cursor-pointer"
+                      className="flex items-center gap-1.5 rounded-lg border border-[#AEAEAA]/35 px-2.5 py-1 text-xs text-[#5C5B57] transition-colors hover:border-[#AEAEAA]/45 hover:text-white cursor-pointer"
                     >
                       <RotateCcw className="h-3 w-3" />
                       <span>Reset</span>
@@ -322,15 +322,15 @@ export function AboutEditModal({
               </div>
 
               {/* Photo Section */}
-              <div className="rounded-xl border border-white/10 bg-black/30 p-4">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-3">
+              <div className="rounded-xl border border-[#AEAEAA]/35 bg-white p-4">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-3">
                   Portrait / Photograph
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                   {/* Photo Preview */}
                   <div className="sm:col-span-4 flex flex-col items-center">
-                    <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#dbbc80]/40 bg-black/60 shadow-lg flex items-center justify-center">
+                    <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#E85A0C]/40 bg-[#F0EAE2] shadow-lg flex items-center justify-center">
                       {formData.src ? (
                         <img
                           src={getOptimizedCloudinaryUrl(formData.src, 'THUMBNAIL')}
@@ -339,10 +339,10 @@ export function AboutEditModal({
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex flex-col items-center justify-center p-3 text-center text-zinc-400">
-                          <Camera className="h-8 w-8 mb-2 stroke-[1.5] text-[#dbbc80]/60" />
+                        <div className="flex flex-col items-center justify-center p-3 text-center text-[#5C5B57]">
+                          <Camera className="h-8 w-8 mb-2 stroke-[1.5] text-[#E85A0C]/60" />
                           <span className="text-[11px] font-medium">No Photo</span>
-                          <span className="text-[9px] text-zinc-400 mt-0.5">Empty Box</span>
+                          <span className="text-[9px] text-[#5C5B57] mt-0.5">Empty Box</span>
                         </div>
                       )}
                     </div>
@@ -366,7 +366,7 @@ export function AboutEditModal({
                   <div className="sm:col-span-8 space-y-3">
                     {/* Cloudinary Upload Trigger */}
                     <div>
-                      <span className="block text-[11px] text-zinc-300 mb-1.5 font-medium">
+                      <span className="block text-[11px] text-[#292929] mb-1.5 font-medium">
                         Upload via Cloudinary (Camera / Device photo):
                       </span>
                       <CloudinaryUpload
@@ -384,8 +384,8 @@ export function AboutEditModal({
                     </div>
 
                     {/* Direct Image URL fallback */}
-                    <div className="pt-2 border-t border-white/10">
-                      <span className="block text-[11px] text-zinc-300 mb-1.5 font-medium">
+                    <div className="pt-2 border-t border-[#AEAEAA]/35">
+                      <span className="block text-[11px] text-[#292929] mb-1.5 font-medium">
                         Or paste direct Image URL:
                       </span>
                       <div className="flex gap-2">
@@ -393,8 +393,8 @@ export function AboutEditModal({
                           type="text"
                           value={customUrl}
                           onChange={(e) => setCustomUrl(e.target.value)}
-                          placeholder="https://... or /photo1.png"
-                          className="flex-1 rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none"
+                          placeholder="https://res.cloudinary.com/..."
+                          className="flex-1 rounded-xl border border-[#AEAEAA]/50 bg-[#F0EAE2] px-3 py-1.5 text-xs text-white placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -403,7 +403,7 @@ export function AboutEditModal({
                               setFormData((prev) => ({ ...prev, src: customUrl.trim() }));
                             }
                           }}
-                          className="rounded-xl bg-[#530000] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#852538] transition-colors cursor-pointer"
+                          className="rounded-xl bg-[#E85A0C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#cf4e08] transition-colors cursor-pointer"
                         >
                           Apply
                         </button>
@@ -415,21 +415,21 @@ export function AboutEditModal({
 
               {/* Name Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Full Name / Title
                 </label>
                 <input
                   type="text"
                   value={formData.name}
                   onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-                  placeholder="e.g. Mr. Alwin, John Doe, or Team Member"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80]"
+                  placeholder="e.g. Pasupathi or Team Member"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C]"
                 />
               </div>
 
               {/* Designation / Role Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Designation / Role
                 </label>
                 <input
@@ -439,13 +439,13 @@ export function AboutEditModal({
                     setFormData((prev) => ({ ...prev, designation: e.target.value }))
                   }
                   placeholder="e.g. PROPRIETOR & LEAD STORYTELLER, Creative Director"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80]"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C]"
                 />
               </div>
 
               {/* Bio / Quote Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Bio, Story or Quote
                 </label>
                 <textarea
@@ -453,13 +453,13 @@ export function AboutEditModal({
                   value={formData.quote}
                   onChange={(e) => setFormData((prev) => ({ ...prev, quote: e.target.value }))}
                   placeholder="Write their artistic statement, biographical background, or story here..."
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80] leading-relaxed resize-y"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C] leading-relaxed resize-y"
                 />
               </div>
             </div>
 
             {/* Footer Actions */}
-            <div className="flex items-center justify-between border-t border-[#530000]/40 bg-[#1D0F13] px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between border-t border-[#AEAEAA]/40 bg-[#FAF9F6] px-5 py-4 sm:px-6">
               <div className="flex items-center gap-2">
                 {savedSuccess && (
                   <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 animate-fade-in">
@@ -473,7 +473,7 @@ export function AboutEditModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-xl border border-[#AEAEAA]/45 bg-white px-4 py-2 text-xs font-semibold text-[#292929] hover:bg-[#F0EAE2] hover:text-[#292929] transition-colors cursor-pointer"
                 >
                   Done
                 </button>
@@ -481,7 +481,7 @@ export function AboutEditModal({
                   type="button"
                   onClick={handleSave}
                   disabled={saving}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#530000] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#852538] hover:scale-105 disabled:opacity-50 cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#E85A0C] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#cf4e08] hover:scale-105 disabled:opacity-50 cursor-pointer"
                 >
                   {saving ? (
                     <span>Saving...</span>
@@ -501,25 +501,25 @@ export function AboutEditModal({
         {activeTab === 'add' && (
           <>
             <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5">
-              <div className="border-b border-white/10 pb-3">
-                <h4 className="font-serif text-base font-bold text-[#FAF6F0]">
+              <div className="border-b border-[#AEAEAA]/35 pb-3">
+                <h4 className="font-serif text-base font-bold text-[#292929]">
                   Create a New Team Member Box
                 </h4>
-                <p className="text-xs text-[#dbbc80]/70 mt-0.5">
+                <p className="text-xs text-[#E85A0C]/70 mt-0.5">
                   Add a new portrait, name, role, and story to display in the About Us carousel.
                 </p>
               </div>
 
               {/* Photo Upload Area */}
-              <div className="rounded-xl border border-white/10 bg-black/30 p-4">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-3">
+              <div className="rounded-xl border border-[#AEAEAA]/35 bg-white p-4">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-3">
                   Portrait / Photograph
                 </label>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
                   {/* Photo Preview */}
                   <div className="sm:col-span-4 flex flex-col items-center">
-                    <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#dbbc80]/40 bg-black/60 shadow-lg flex items-center justify-center">
+                    <div className="relative h-44 w-36 overflow-hidden rounded-2xl border-2 border-[#E85A0C]/40 bg-[#F0EAE2] shadow-lg flex items-center justify-center">
                       {newCardData.src ? (
                         <img
                           src={getOptimizedCloudinaryUrl(newCardData.src, 'THUMBNAIL')}
@@ -528,10 +528,10 @@ export function AboutEditModal({
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex flex-col items-center justify-center p-3 text-center text-zinc-400">
-                          <ImageIcon className="h-8 w-8 mb-2 stroke-[1.5] text-[#dbbc80]/60" />
+                        <div className="flex flex-col items-center justify-center p-3 text-center text-[#5C5B57]">
+                          <ImageIcon className="h-8 w-8 mb-2 stroke-[1.5] text-[#E85A0C]/60" />
                           <span className="text-[11px] font-medium">No Photo</span>
-                          <span className="text-[9px] text-zinc-400 mt-0.5">Optional</span>
+                          <span className="text-[9px] text-[#5C5B57] mt-0.5">Optional</span>
                         </div>
                       )}
                     </div>
@@ -554,7 +554,7 @@ export function AboutEditModal({
                   {/* Upload Controls */}
                   <div className="sm:col-span-8 space-y-3">
                     <div>
-                      <span className="block text-[11px] text-zinc-300 mb-1.5 font-medium">
+                      <span className="block text-[11px] text-[#292929] mb-1.5 font-medium">
                         Upload via Cloudinary (Camera / Device photo):
                       </span>
                       <CloudinaryUpload
@@ -571,8 +571,8 @@ export function AboutEditModal({
                       />
                     </div>
 
-                    <div className="pt-2 border-t border-white/10">
-                      <span className="block text-[11px] text-zinc-300 mb-1.5 font-medium">
+                    <div className="pt-2 border-t border-[#AEAEAA]/35">
+                      <span className="block text-[11px] text-[#292929] mb-1.5 font-medium">
                         Or paste direct Image URL:
                       </span>
                       <div className="flex gap-2">
@@ -581,7 +581,7 @@ export function AboutEditModal({
                           value={newCustomUrl}
                           onChange={(e) => setNewCustomUrl(e.target.value)}
                           placeholder="https://... or /photo.png"
-                          className="flex-1 rounded-xl border border-white/15 bg-black/50 px-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none"
+                          className="flex-1 rounded-xl border border-[#AEAEAA]/50 bg-[#F0EAE2] px-3 py-1.5 text-xs text-white placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -590,7 +590,7 @@ export function AboutEditModal({
                               setNewCardData((prev) => ({ ...prev, src: newCustomUrl.trim() }));
                             }
                           }}
-                          className="rounded-xl bg-[#530000] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#852538] transition-colors cursor-pointer"
+                          className="rounded-xl bg-[#E85A0C] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#cf4e08] transition-colors cursor-pointer"
                         >
                           Apply
                         </button>
@@ -602,7 +602,7 @@ export function AboutEditModal({
 
               {/* Name Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Full Name / Title <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -610,13 +610,13 @@ export function AboutEditModal({
                   value={newCardData.name}
                   onChange={(e) => setNewCardData((prev) => ({ ...prev, name: e.target.value }))}
                   placeholder="e.g. Sarah Jenkins, Michael Scott"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80]"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C]"
                 />
               </div>
 
               {/* Designation / Role Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Designation / Role
                 </label>
                 <input
@@ -626,13 +626,13 @@ export function AboutEditModal({
                     setNewCardData((prev) => ({ ...prev, designation: e.target.value }))
                   }
                   placeholder="e.g. LEAD CINEMATOGRAPHER & COLORIST"
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80]"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C]"
                 />
               </div>
 
               {/* Bio / Story / Quote Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#dbbc80] mb-1.5">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-[#E85A0C] mb-1.5">
                   Bio, Story or Quote
                 </label>
                 <textarea
@@ -640,17 +640,17 @@ export function AboutEditModal({
                   value={newCardData.quote}
                   onChange={(e) => setNewCardData((prev) => ({ ...prev, quote: e.target.value }))}
                   placeholder="Share their artistic philosophy, experience, or message to clients..."
-                  className="w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm text-[#FAF6F0] placeholder-zinc-500 focus:border-[#dbbc80] focus:outline-none focus:ring-1 focus:ring-[#dbbc80] leading-relaxed resize-y"
+                  className="w-full rounded-xl border border-[#AEAEAA]/50 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C] focus:outline-none focus:ring-1 focus:ring-[#E85A0C] leading-relaxed resize-y"
                 />
               </div>
             </div>
 
             {/* Footer Actions for Add */}
-            <div className="flex items-center justify-between border-t border-[#530000]/40 bg-[#1D0F13] px-5 py-4 sm:px-6">
+            <div className="flex items-center justify-between border-t border-[#AEAEAA]/40 bg-[#FAF9F6] px-5 py-4 sm:px-6">
               <button
                 type="button"
                 onClick={() => setActiveTab('edit')}
-                className="rounded-xl border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                className="rounded-xl border border-[#AEAEAA]/45 bg-white px-4 py-2 text-xs font-semibold text-[#292929] hover:bg-[#F0EAE2] hover:text-[#292929] transition-colors cursor-pointer"
               >
                 Cancel
               </button>

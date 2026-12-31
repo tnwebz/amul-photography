@@ -16,7 +16,7 @@ export function useGallery(category: string) {
     getSampleImagesForCategory(category).then((sampleUrls) => {
       if (!isSubscribed) return;
 
-      const docRef = doc(db, 'galleries', category);
+      const docRef = doc(db, 'galleries', `amul_${category}`);
       const unsubscribe = onSnapshot(
         docRef,
         (docSnap) => {
@@ -54,7 +54,7 @@ export function useGallery(category: string) {
   const addImages = useCallback(async (urls: string[]) => {
     if (!category || urls.length === 0) return;
     
-    const docRef = doc(db, 'galleries', category);
+    const docRef = doc(db, 'galleries', `amul_${category}`);
     const docSnap = await getDoc(docRef);
     
     if (docSnap.exists()) {
@@ -69,7 +69,7 @@ export function useGallery(category: string) {
   const removeImage = useCallback(async (url: string) => {
     if (!category || !url) return;
     
-    const docRef = doc(db, 'galleries', category);
+    const docRef = doc(db, 'galleries', `amul_${category}`);
     await updateDoc(docRef, {
       urls: arrayRemove(url)
     });

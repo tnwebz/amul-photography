@@ -4,22 +4,19 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Camera } from "lucide-react";
+import { Camera, Phone, Mail, MessageSquare, Navigation, CheckCircle2, AlertCircle } from "lucide-react";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useSiteAssets } from "@/hooks/useSiteAssets";
+import { BUSINESS_CONFIG } from "@/config/businessConfig";
+import { trackEvent } from "@/lib/analytics";
 import { AdminUploadModal } from "./AdminUploadModal";
-
-const defaultSocialLinks = [
-  { id: "1", name: "Instagram", href: "https://www.instagram.com/stories_by_alpha?stkn=MW0zMGY5eXUweDYwYg%3D%3D&utm_source=qr" },
-  { id: "2", name: "WhatsApp", href: "https://wa.me/919629238744" },
-];
 
 const projectTypeOptions = [
   "Wedding Photography",
-  "Baby Photoshoot",
-  "Maternity Session",
+  "Candid Photography",
   "Outdoor Portraits",
-  "Events",
+  "Maternity & Baby",
+  "Events & Reception",
   "Other",
 ];
 
@@ -27,6 +24,8 @@ export function ContactSection() {
   const { isAdmin } = useAdmin();
   const { assets, updateContactBackground, resetAsset } = useSiteAssets();
   const [modalOpen, setModalOpen] = React.useState(false);
+  const [submitting, setSubmitting] = React.useState(false);
+  const [feedback, setFeedback] = React.useState<{ type: "success" | "error"; message: string } | null>(null);
 
   const [formData, setFormData] = React.useState({
     name: "",
@@ -40,6 +39,7 @@ export function ContactSection() {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (feedback) setFeedback(null);
   };
 
   const handleCheckboxChange = (type: string, checked: boolean) => {
@@ -53,27 +53,60 @@ export function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const { name, email, message, projectType } = formData;
-    const text = `Hi, I am ${name}.\nEmail: ${email}\nLooking for: ${projectType.join(', ') || 'General Enquiry'}\n\nMessage: ${message}`;
-    const encodedText = encodeURIComponent(text);
-    const whatsappUrl = `https://wa.me/919629238744?text=${encodedText}`;
-    
-    window.open(whatsappUrl, '_blank');
-    setFormData({ name: "", email: "", message: "", projectType: [] });
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setFeedback({
+        type: "error",
+        message: "Please fill in your name, email, and message before sending.",
+      });
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const text = `Hi ${BUSINESS_CONFIG.ownerName}, I am ${trimmedName}.\nEmail: ${trimmedEmail}\nLooking for: ${
+        formData.projectType.join(", ") || "General Enquiry"
+      }\n\nMessage: ${trimmedMessage}`;
+      const encodedText = encodeURIComponent(text);
+      const whatsappUrl = `${BUSINESS_CONFIG.whatsappHref}?text=${encodedText}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+      trackEvent("enquiry_submit", "contact_form");
+      setFormData({ name: "", email: "", message: "", projectType: [] });
+      setFeedback({
+        type: "success",
+        message: `Your enquiry is ready in WhatsApp for ${BUSINESS_CONFIG.businessName}.`,
+      });
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Unable to open WhatsApp. Please call or email us directly.",
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const bgImage = assets.contactBackground || "/hero.png";
+  const bgImage = assets.contactBackground || "";
 
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full overflow-hidden"
+      className={`relative min-h-screen w-full overflow-hidden border-t border-[#AEAEAA]/30 ${
+        bgImage ? "bg-[#292929]" : "texture-champagne-watercolor"
+      }`}
     >
-      <div
-        className="absolute inset-0 bg-cover bg-center transition-all duration-700"
-        style={{ backgroundImage: `url('${bgImage}')` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-br from-[#530000]/85 via-black/75 to-black/85" />
+      {bgImage && (
+        <div
+          className="absolute inset-0 bg-cover bg-center transition-all duration-700"
+          style={{ backgroundImage: `url('${bgImage}')` }}
+        >
+          <div className="absolute inset-0 bg-black/65" />
+        </div>
+      )}
 
       {/* Admin Change Background Button */}
       {isAdmin && (
@@ -81,107 +114,154 @@ export function ContactSection() {
           <button
             type="button"
             onClick={() => setModalOpen(true)}
-            className="flex items-center gap-2 rounded-full border border-[#530000]/60 bg-[#530000]/90 px-4 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-md transition-all hover:bg-[#530000] hover:scale-105"
+            className="flex items-center gap-2 rounded-full border border-[#AEAEAA]/50 bg-[#FAF9F6]/95 px-4 py-2 text-xs font-semibold text-[#292929] shadow-md backdrop-blur-md transition-all hover:border-[#E85A0C] hover:text-[#E85A0C] hover:scale-105 cursor-pointer"
           >
-            <Camera className="h-3.5 w-3.5 text-[#dbbc80]" />
-            <span>Admin: Change Background (Cloudinary)</span>
+            <Camera className="h-3.5 w-3.5 text-[#E85A0C]" />
+            <span>Admin: {bgImage ? "Change" : "Upload"} Background</span>
           </button>
         </div>
       )}
-        <div className="absolute inset-0 z-0 overflow-hidden">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div
-              key={i}
-              className="animate-bubble absolute rounded-full bg-white/20"
-              style={{
-                width: `${Math.random() * 20 + 10}px`,
-                height: `${Math.random() * 20 + 10}px`,
-                left: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 8}s`,
-                animationDuration: `${Math.random() * 14 + 10}s`,
-                top: `${Math.random() * 100}%`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
 
-      <div className="relative z-10 mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-6 px-4 py-12 sm:gap-8 sm:px-8 sm:py-16 lg:grid-cols-2 lg:items-center lg:gap-8 lg:px-14 lg:py-20">
-        <div className="flex flex-col justify-center p-2 sm:p-4 lg:p-8 text-white space-y-6">
+      <div className="relative z-10 mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-8 px-4 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-12 lg:px-14">
+        {/* Left Column: Amul Photography Verified Contact Info */}
+        <div
+          className={`flex flex-col justify-center space-y-6 ${
+            bgImage ? "text-white" : "text-[#292929]"
+          }`}
+        >
           <div>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#dbbc80]">Alpha stories studio</span>
-            <h2 className="mt-2 font-serif text-[clamp(1.75rem,5vw,3.5rem)] leading-tight text-[#FAF6F0] drop-shadow-lg">
-              Turning Moments Into Timeless Art
+            <span
+              className={`text-xs font-semibold uppercase tracking-[0.25em] ${
+                bgImage ? "text-[#FF9A00]" : "text-[#E85A0C]"
+              }`}
+            >
+              {BUSINESS_CONFIG.businessName}
+            </span>
+            <h2
+              className={`mt-2 font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight font-bold ${
+                bgImage ? "text-[#FAF9F6]" : "text-[#292929]"
+              }`}
+            >
+              Every Frame, A Forever Memory
             </h2>
-            <p className="mt-2 text-sm text-[#dbbc80]">Contact: <strong className="text-white">Alwin.E</strong></p>
+            <p className={`mt-2 text-sm ${bgImage ? "text-zinc-200" : "text-[#5C5B57]"}`}>
+              Proprietor:{" "}
+              <strong className={bgImage ? "text-white" : "text-[#292929]"}>
+                {BUSINESS_CONFIG.ownerName}
+              </strong>
+            </p>
           </div>
 
-          <div className="space-y-4 rounded-2xl bg-[#530000]/60 backdrop-blur-md p-5 sm:p-6 border border-[#dbbc80]/30 text-sm shadow-xl">
-            <div>
-              <p className="text-xs uppercase font-semibold text-[#dbbc80] tracking-wider">Studio Address</p>
-              <p className="text-[#FAF6F0] mt-1 font-medium">Name: Alwin.E</p>
-              <p className="text-zinc-200">NO: 45/1108/D Thimmavaram,</p>
-              <p className="text-zinc-200">Kanchipuram high road,</p>
-              <p className="text-zinc-200">Chengalpattu - 603 001</p>
-              <p className="text-xs text-[#dbbc80] mt-1.5 font-medium">Landmark: Near VAO office thimmavaram</p>
+          <div className="luxury-card space-y-4 rounded-2xl p-6 text-sm text-[#292929]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a
+                href={BUSINESS_CONFIG.phoneHref}
+                className="flex items-center gap-3 rounded-xl border border-[#AEAEAA]/30 bg-[#FAF9F6] p-3.5 transition-colors hover:border-[#E85A0C]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[#E85A0C]" />
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-wider text-[#5C5B57]">Call Us</p>
+                  <p className="font-semibold text-[#292929] truncate">
+                    {BUSINESS_CONFIG.phoneDisplay}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={BUSINESS_CONFIG.whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-[#AEAEAA]/30 bg-[#FAF9F6] p-3.5 transition-colors hover:border-[#E85A0C]"
+              >
+                <MessageSquare className="h-4 w-4 shrink-0 text-emerald-600" />
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-wider text-[#5C5B57]">WhatsApp</p>
+                  <p className="font-semibold text-[#292929] truncate">
+                    {BUSINESS_CONFIG.phoneDisplay}
+                  </p>
+                </div>
+              </a>
             </div>
-            <hr className="border-[#dbbc80]/20" />
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
-              <div>
-                <span className="text-[#dbbc80]">Email: </span>
-                <a href="mailto:alphastoriesstudio@gmail.com" className="text-white hover:underline">alphastoriesstudio@gmail.com</a>
+
+            <a
+              href={BUSINESS_CONFIG.emailHref}
+              className="flex items-center gap-3 rounded-xl border border-[#AEAEAA]/30 bg-[#FAF9F6] p-3.5 transition-colors hover:border-[#E85A0C]"
+            >
+              <Mail className="h-4 w-4 shrink-0 text-[#E85A0C]" />
+              <div className="min-w-0">
+                <p className="text-[10px] uppercase tracking-wider text-[#5C5B57]">Email</p>
+                <p className="font-semibold text-[#292929] truncate">
+                  {BUSINESS_CONFIG.email}
+                </p>
               </div>
-              <div>
-                <span className="text-[#dbbc80]">WhatsApp / Call: </span>
-                <a href="https://wa.me/919629238744" target="_blank" rel="noreferrer" className="text-emerald-400 hover:underline">+91 96292 38744</a>
-              </div>
+            </a>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href={BUSINESS_CONFIG.instagramHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#AEAEAA]/50 bg-white px-4 py-2 text-xs font-semibold text-[#292929] transition-colors hover:border-[#E85A0C] hover:text-[#E85A0C]"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-3.5 w-3.5 text-[#E85A0C]"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                </svg>
+                <span>{BUSINESS_CONFIG.instagramHandle}</span>
+              </a>
+
+              <a
+                href={BUSINESS_CONFIG.googleMapsHref}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#AEAEAA]/50 bg-white px-4 py-2 text-xs font-semibold text-[#292929] transition-colors hover:border-[#E85A0C] hover:text-[#E85A0C]"
+              >
+                <Navigation className="h-3.5 w-3.5 text-[#E85A0C]" />
+                <span>Direct Us</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#dbbc80] bg-[#FAF6F0] p-5 shadow-2xl sm:p-6 md:p-8">
-          <h3 className="text-xl font-bold text-[#241F20] sm:text-2xl font-serif">
-            Get in touch
+        {/* Right Column: Enquiry Form */}
+        <div className="luxury-card rounded-3xl p-6 sm:p-8">
+          <h3 className="text-2xl font-bold text-[#292929] font-serif">
+            Send an Enquiry
           </h3>
+          <p className="mt-1 text-sm text-[#5C5B57]">
+            Share your event date and photography needs with {BUSINESS_CONFIG.ownerName}.
+          </p>
 
-          <div className="mt-6">
-            <p className="mb-1 text-sm text-[#746A67]">Mail us at</p>
-            <a
-              href="mailto:alphastoriesstudio@gmail.com"
-              className="font-medium text-[#530000] hover:text-[#530000] hover:underline"
-            >
-              alphastoriesstudio@gmail.com
-            </a>
-            <div className="mt-4 flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="text-sm text-[#746A67]">OR</span>
-              {defaultSocialLinks.map((link) => (
-                <Button key={link.id} variant="outline" size="default" className="border-[#dbbc80] bg-white text-[#241F20] hover:bg-[#dbbc80]/30 hover:text-[#530000]" asChild>
-                  <a href={link.href} target="_blank" rel="noreferrer">
-                    {link.name}
-                  </a>
-                </Button>
-              ))}
-            </div>
-          </div>
-
-          <hr className="my-6 border-[#dbbc80]/40" />
-
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <p className="text-sm text-[#746A67]">Leave us a brief message</p>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-[#241F20]">Your name</Label>
+                <Label htmlFor="name" className="text-[#292929]">
+                  Your name
+                </Label>
                 <Input
                   id="name"
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="border-[#dbbc80] bg-white text-[#241F20] focus:ring-[#530000] focus:border-[#530000]"
+                  placeholder="Enter your name"
+                  className="border-[#AEAEAA]/60 bg-white text-[#292929] focus:ring-[#E85A0C] focus:border-[#E85A0C]"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-[#241F20]">Email</Label>
+                <Label htmlFor="email" className="text-[#292929]">
+                  Email
+                </Label>
                 <Input
                   id="email"
                   name="email"
@@ -189,37 +269,41 @@ export function ContactSection() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="border-[#dbbc80] bg-white text-[#241F20] focus:ring-[#530000] focus:border-[#530000]"
+                  placeholder="you@example.com"
+                  className="border-[#AEAEAA]/60 bg-white text-[#292929] focus:ring-[#E85A0C] focus:border-[#E85A0C]"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="message" className="text-[#241F20]">Your message</Label>
+              <Label htmlFor="message" className="text-[#292929]">
+                Your message
+              </Label>
               <Textarea
                 id="message"
                 name="message"
-                className="min-h-[100px] border-[#dbbc80] bg-white text-[#241F20] focus:ring-[#530000] focus:border-[#530000]"
+                className="min-h-[100px] border-[#AEAEAA]/60 bg-white text-[#292929] focus:ring-[#E85A0C] focus:border-[#E85A0C]"
                 value={formData.message}
                 onChange={handleChange}
+                placeholder="Tell us about your event, date, and location..."
                 required
               />
             </div>
 
             <div className="space-y-3">
-              <p className="text-sm text-[#746A67]">I&apos;m looking for...</p>
-              <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:grid-cols-2 md:grid-cols-3">
+              <p className="text-sm text-[#5C5B57]">I&apos;m looking for...</p>
+              <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 md:grid-cols-3">
                 {projectTypeOptions.map((option) => (
                   <div key={option} className="flex items-center gap-2">
                     <Checkbox
                       id={option}
                       checked={formData.projectType.includes(option)}
                       onCheckedChange={(checked) =>
-                        handleCheckboxChange(option, checked)
+                        handleCheckboxChange(option, Boolean(checked))
                       }
-                      className="border-[#dbbc80] data-[state=checked]:bg-[#530000] data-[state=checked]:border-[#530000]"
+                      className="border-[#AEAEAA] data-[state=checked]:bg-[#E85A0C] data-[state=checked]:border-[#E85A0C]"
                     />
-                    <Label htmlFor={option} className="text-xs font-normal text-[#241F20]">
+                    <Label htmlFor={option} className="text-xs font-normal text-[#292929]">
                       {option}
                     </Label>
                   </div>
@@ -227,8 +311,29 @@ export function ContactSection() {
               </div>
             </div>
 
-            <Button type="submit" className="w-full bg-[#530000] hover:bg-[#530000] text-white shadow-lg shadow-[#530000]/20 py-2.5 font-semibold uppercase tracking-wider">
-              Send a message
+            {feedback && (
+              <div
+                className={`flex items-center gap-2 rounded-xl border p-3 text-xs font-medium ${
+                  feedback.type === "success"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-red-200 bg-red-50 text-red-700"
+                }`}
+              >
+                {feedback.type === "success" ? (
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                ) : (
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+                )}
+                <span>{feedback.message}</span>
+              </div>
+            )}
+
+            <Button
+              type="submit"
+              disabled={submitting}
+              className="texture-orange-suede w-full rounded-full text-white shadow-sm py-3 font-semibold uppercase tracking-wider hover:opacity-95 cursor-pointer"
+            >
+              {submitting ? "Preparing Enquiry..." : "Send Enquiry via WhatsApp"}
             </Button>
           </form>
         </div>
@@ -240,20 +345,10 @@ export function ContactSection() {
         onClose={() => setModalOpen(false)}
         title="Change Contact Section Background"
         currentImageUrl={bgImage}
+        aspectRatioConstraint="landscape-only"
         onUploadSuccess={(url) => updateContactBackground(url)}
         onResetToDefault={() => resetAsset("contactBackground")}
       />
-
-      <style>{`
-        @keyframes bubble {
-          0% { transform: translateY(0) scale(0.5); opacity: 0; }
-          50% { opacity: 0.6; }
-          100% { transform: translateY(-100vh) scale(1.1); opacity: 0; }
-        }
-        .animate-bubble {
-          animation: bubble 15s ease-in-out infinite;
-        }
-      `}</style>
     </section>
   );
 }

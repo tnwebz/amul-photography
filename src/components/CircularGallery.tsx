@@ -267,31 +267,44 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                 >
                   <div
                     className={cn(
-                      "relative w-full h-full rounded-2xl overflow-hidden group shadow-2xl transition-all duration-300",
-                      "border border-white/50 bg-zinc-900",
+                      "relative w-full h-full rounded-2xl overflow-hidden group shadow-xl transition-all duration-300",
+                      item.photo.url
+                        ? "border border-white/50 bg-[#292929]"
+                        : "border border-[#AEAEAA]/50 bg-[#FAF9F6]",
                       isFront
-                        ? "ring-2 ring-[#530000] shadow-[0_20px_60px_rgba(61,17,27,0.35)] scale-[1.02]"
-                        : "ring-1 ring-black/10 hover:ring-white/40"
+                        ? "ring-2 ring-[#E85A0C] shadow-[0_20px_50px_rgba(41,41,41,0.16)] scale-[1.02]"
+                        : "ring-1 ring-black/10 hover:ring-[#E85A0C]/40"
                     )}
                   >
-                    {/* Media Image */}
-                    <img
-                      src={getOptimizedCloudinaryUrl(item.photo.url, 'CARD')}
-                      alt={item.photo.text || item.common}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
-                      style={{
-                        objectPosition: item.photo.pos || 'center',
-                        WebkitBackfaceVisibility: 'hidden',
-                        backfaceVisibility: 'hidden',
-                        transform: 'translateZ(0)',
-                      }}
-                      draggable={false}
-                    />
-
-                    {/* Gradient Depth Overlay - clear top & center, smooth dark bottom for text contrast */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 via-40% to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-90" />
+                    {/* Media Image or Intentional Empty State */}
+                    {item.photo.url ? (
+                      <>
+                        <img
+                          src={getOptimizedCloudinaryUrl(item.photo.url, 'CARD')}
+                          alt={item.photo.text || item.common}
+                          loading="lazy"
+                          decoding="async"
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
+                          style={{
+                            objectPosition: item.photo.pos || 'center',
+                            WebkitBackfaceVisibility: 'hidden',
+                            backfaceVisibility: 'hidden',
+                            transform: 'translateZ(0)',
+                          }}
+                          draggable={false}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 via-40% to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-90" />
+                      </>
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#FAF9F6] to-[#F0EAE2] p-6 pb-24 text-center">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#AEAEAA]/40 bg-white text-[#E85A0C] shadow-sm mb-3">
+                          <Camera className="h-6 w-6 stroke-[1.5]" />
+                        </div>
+                        <span className="text-[11px] font-medium text-[#5C5B57]">
+                          {isAdmin ? 'Click Change Cover to upload' : 'Collection Preview Soon'}
+                        </span>
+                      </div>
+                    )}
 
                     {/* Top Badges */}
                     <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between pointer-events-none z-10">
@@ -312,15 +325,15 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                               e.stopPropagation();
                               onEditCover(item.key!);
                             }}
-                            className="pointer-events-auto flex items-center gap-1 rounded-full bg-[#530000]/90 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg backdrop-blur-md border border-[#530000]/50 transition-all hover:bg-[#530000] hover:scale-105"
+                            className="pointer-events-auto flex items-center gap-1 rounded-full bg-[#E85A0C]/95 px-2.5 py-1 text-[10px] font-semibold text-white shadow-lg backdrop-blur-md border border-white/25 transition-all hover:bg-[#cf4e08] hover:scale-105 cursor-pointer"
                           >
-                            <Camera className="h-3 w-3 text-[#dbbc80]" />
+                            <Camera className="h-3 w-3 text-white" />
                             <span>Change Cover</span>
                           </button>
                         )}
 
                         {item.isVideo && (
-                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#530000]/80 text-white backdrop-blur-md border border-white/20 shadow">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E85A0C]/90 text-white backdrop-blur-md border border-white/20 shadow">
                             <Play className="h-3.5 w-3.5 fill-white ml-0.5" />
                           </span>
                         )}
@@ -329,21 +342,21 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
 
                     {/* Bottom Metadata & Signature View Collection Action */}
                     <div className="absolute bottom-0 left-0 w-full p-4 sm:p-5 flex flex-col justify-end z-10">
-                      <em className="text-[11px] sm:text-xs not-italic text-zinc-300 mb-2 line-clamp-1 opacity-90 drop-shadow">
+                      <em className={`text-[11px] sm:text-xs not-italic mb-2 line-clamp-1 opacity-90 ${item.photo.url ? 'text-zinc-200 drop-shadow' : 'text-[#5C5B57]'}`}>
                         {item.binomial}
                       </em>
 
                       {/* Signature Action Badge */}
-                      <div className="flex items-stretch rounded-xl overflow-hidden shadow-lg border border-[#dbbc80]/40 group/btn transition-transform group-hover:translate-y-[-2px]">
-                        <div className="bg-[#FAF6F0]/95 backdrop-blur-md px-3.5 py-2 sm:px-4 sm:py-2.5 flex-1 flex flex-col justify-center">
-                          <p className="text-xs sm:text-sm font-bold text-[#241F20] tracking-tight leading-tight group-hover/btn:text-[#530000] transition-colors">
+                      <div className="flex items-stretch rounded-xl overflow-hidden shadow-md border border-[#AEAEAA]/40 group/btn transition-transform group-hover:translate-y-[-2px]">
+                        <div className="bg-[#FAF9F6]/95 backdrop-blur-md px-3.5 py-2 sm:px-4 sm:py-2.5 flex-1 flex flex-col justify-center">
+                          <p className="text-xs sm:text-sm font-bold text-[#292929] tracking-tight leading-tight group-hover/btn:text-[#E85A0C] transition-colors">
                             {item.common}
                           </p>
-                          <p className="text-[9px] sm:text-[10px] text-[#746A67] font-medium tracking-tight">
+                          <p className="text-[9px] sm:text-[10px] text-[#5C5B57] font-medium tracking-tight">
                             View Collection →
                           </p>
                         </div>
-                        <div className="flex w-9 sm:w-11 items-center justify-center bg-[#530000] transition-colors group-hover/btn:bg-[#530000] shrink-0">
+                        <div className="flex w-9 sm:w-11 items-center justify-center bg-[#E85A0C] transition-colors group-hover/btn:bg-[#cf4e08] shrink-0">
                           <span className="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border border-white/80 transition-transform group-hover/btn:scale-110">
                             <ArrowUpRight className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-white stroke-[2.5]" />
                           </span>

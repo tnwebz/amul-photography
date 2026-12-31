@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
  * You can also pass `?intro=true` in the URL or call `window.replayIntro()` in the console.
  */
 const FORCE_INTRO = false;
-const SESSION_STORAGE_KEY = "alpha-stories-intro-seen-v3";
+const SESSION_STORAGE_KEY = "amul-intro-seen-v1";
 
 interface GlitterParticle {
   id: number;
@@ -586,7 +586,7 @@ export function IntroLoader() {
     // Exact 5.50s Total Luxury Cinematic Orchestration:
     // 0.00s – 3.00s : Scene 1 (Deep Velvet Maroon Opening, silk waves, "EVERY FRAME HAS A STORY" slow, smooth reveal & steady hold)
     // 3.00s – 3.45s : Transition (Velvet maroon fabric gracefully dissolves, unveiling luxury warm beige)
-    // 3.45s – 4.70s : Scene 2 (Official Logo focus reveal, ALPHA STORIES, STUDIO, with calm hold)
+    // 3.45s – 4.70s : Scene 2 (Official Logo focus reveal, Amul Photography, with calm hold)
     // 4.70s – 5.50s : Ultra-smooth dissolve exit into the live homepage
     // 5.50s         : Complete unmount from DOM and scroll restoration
 
@@ -623,7 +623,7 @@ export function IntroLoader() {
   return (
     <AnimatePresence>
       <motion.div
-        key="alpha-stories-intro-loader"
+        key="amul-intro-loader"
         aria-hidden="true"
         className="fixed inset-0 z-[100000] flex items-center justify-center overflow-hidden select-none pointer-events-auto"
         style={{
@@ -651,7 +651,7 @@ export function IntroLoader() {
           className="absolute inset-0 w-full h-full flex flex-col items-center justify-center"
           style={{
             background:
-              "radial-gradient(circle at 50% 42%, #FAF6F0 0%, #dbbc80 65%, #EADBCA 100%)",
+              "radial-gradient(circle at 50% 42%, #FAF9F6 0%, #F0EAE2 70%, #EAE2D6 100%)",
           }}
         >
           {/* Subtle warm luxury grain overlay */}
@@ -731,9 +731,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#4A1420" />
-                  <stop offset="40%" stopColor="#530000" />
-                  <stop offset="100%" stopColor="#530000" />
+                  <stop offset="0%" stopColor="#E85A0C" stopOpacity="0.16" />
+                  <stop offset="50%" stopColor="#FF9A00" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#AEAEAA" stopOpacity="0.2" />
                 </linearGradient>
                 <linearGradient
                   id="beigeSceneSilk2"
@@ -742,9 +742,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="0%"
                 >
-                  <stop offset="0%" stopColor="#dbbc80" stopOpacity="0.8" />
-                  <stop offset="50%" stopColor="#FAF6F0" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#dbbc80" stopOpacity="0.2" />
+                  <stop offset="0%" stopColor="#FAF9F6" stopOpacity="0.9" />
+                  <stop offset="50%" stopColor="#F0EAE2" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="#AEAEAA" stopOpacity="0.25" />
                 </linearGradient>
                 <linearGradient
                   id="beigeSceneSilk3"
@@ -753,9 +753,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#530000" />
-                  <stop offset="70%" stopColor="#530000" />
-                  <stop offset="100%" stopColor="#240A10" />
+                  <stop offset="0%" stopColor="#F0EAE2" />
+                  <stop offset="70%" stopColor="#FAF9F6" />
+                  <stop offset="100%" stopColor="#E8DFD3" />
                 </linearGradient>
               </defs>
             </motion.svg>
@@ -795,24 +795,24 @@ export function IntroLoader() {
               }}
             >
               <div
-                className="absolute inset-0 -m-8 rounded-full blur-2xl pointer-events-none opacity-50"
+                className="absolute inset-0 -m-8 rounded-full blur-2xl pointer-events-none opacity-60"
                 style={{
                   background:
-                    "radial-gradient(circle, #FAF6F0 0%, #dbbc80 55%, transparent 75%)",
+                    "radial-gradient(circle, #FAF9F6 0%, #F0EAE2 55%, transparent 75%)",
                 }}
               />
 
               <img
-                src="/logo2.png"
-                alt="Alpha Stories Studio Official Logo"
-                className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain drop-shadow-[0_10px_28px_rgba(61,17,27,0.14)]"
+                src="/textures/Amul_Photography_Logo.png"
+                alt="Amul Photography Official Logo"
+                className="relative z-10 w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain drop-shadow-[0_10px_28px_rgba(41,41,41,0.10)]"
                 draggable={false}
               />
             </motion.div>
 
-            {/* ALPHA STORIES Wordmark */}
+            {/* AMUL PHOTOGRAPHY Wordmark */}
             <motion.h1
-              className="font-serif uppercase text-[#530000] font-semibold text-2xl sm:text-3xl md:text-4xl tracking-[0.16em] sm:tracking-[0.20em]"
+              className="font-serif uppercase text-[#292929] font-semibold text-2xl sm:text-3xl md:text-4xl tracking-[0.16em] sm:tracking-[0.20em]"
               initial={{ opacity: 0, y: 8 }}
               animate={{
                 opacity:
@@ -826,10 +826,10 @@ export function IntroLoader() {
                 delay: prefersReducedMotion ? 0.1 : 0.25,
               }}
             >
-              Alpha Stories
+              Amul Photography
             </motion.h1>
 
-            {/* STUDIO with subtle flanking divider lines */}
+            {/* Subtitle with subtle flanking divider lines */}
             <motion.div
               className="flex items-center justify-center gap-3 sm:gap-4 mt-2.5 sm:mt-3"
               initial={{ opacity: 0, y: 6 }}
@@ -845,11 +845,11 @@ export function IntroLoader() {
                 delay: prefersReducedMotion ? 0.2 : 0.4,
               }}
             >
-              <span className="w-6 sm:w-10 h-[1px] bg-[#dbbc80]/80" />
-              <span className="text-[10px] sm:text-xs text-[#746A67] tracking-[0.45em] sm:tracking-[0.55em] uppercase font-medium pl-1">
-                Studio
+              <span className="w-6 sm:w-10 h-[1px] bg-[#E85A0C]/70" />
+              <span className="text-[10px] sm:text-xs text-[#5C5B57] tracking-[0.38em] sm:tracking-[0.45em] uppercase font-medium pl-1">
+                Timeless Stories
               </span>
-              <span className="w-6 sm:w-10 h-[1px] bg-[#dbbc80]/80" />
+              <span className="w-6 sm:w-10 h-[1px] bg-[#E85A0C]/70" />
             </motion.div>
           </div>
         </div>
@@ -862,7 +862,7 @@ export function IntroLoader() {
           className="absolute inset-0 w-full h-full flex flex-col items-center justify-center overflow-hidden"
           style={{
             background:
-              "radial-gradient(circle at 50% 45%, #530000 0%, #530000 65%, #240A10 100%)",
+              "radial-gradient(circle at 50% 45%, #FAF9F6 0%, #F0EAE2 65%, #E7DFD3 100%)",
           }}
           initial={{ opacity: 1, y: "0%" }}
           animate={{
@@ -890,12 +890,12 @@ export function IntroLoader() {
             ease: [0.25, 1, 0.5, 1],
           }}
         >
-          {/* Subtle vignette for cinematic depth */}
+          {/* Subtle atmospheric radial glow */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "radial-gradient(ellipse at center, transparent 35%, rgba(18, 4, 8, 0.65) 100%)",
+                "radial-gradient(circle at 50% 35%, rgba(232, 90, 12, 0.05) 0%, transparent 65%)",
             }}
           />
 
@@ -942,9 +942,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#4A1420" />
-                  <stop offset="50%" stopColor="#530000" />
-                  <stop offset="100%" stopColor="#2A0B12" />
+                  <stop offset="0%" stopColor="#F0EAE2" />
+                  <stop offset="50%" stopColor="#E7DFD3" />
+                  <stop offset="100%" stopColor="#DFD5C7" />
                 </linearGradient>
               </defs>
             </motion.svg>
@@ -982,9 +982,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="50%"
                 >
-                  <stop offset="0%" stopColor="#8B263E" stopOpacity="0.8" />
-                  <stop offset="45%" stopColor="#530000" stopOpacity="0.9" />
-                  <stop offset="100%" stopColor="#530000" stopOpacity="0.7" />
+                  <stop offset="0%" stopColor="#E85A0C" stopOpacity="0.18" />
+                  <stop offset="45%" stopColor="#FF9A00" stopOpacity="0.12" />
+                  <stop offset="100%" stopColor="#AEAEAA" stopOpacity="0.22" />
                 </linearGradient>
               </defs>
             </motion.svg>
@@ -1027,9 +1027,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="100%"
                 >
-                  <stop offset="0%" stopColor="#530000" />
-                  <stop offset="60%" stopColor="#530000" />
-                  <stop offset="100%" stopColor="#20060C" />
+                  <stop offset="0%" stopColor="#FAF9F6" />
+                  <stop offset="60%" stopColor="#F0EAE2" />
+                  <stop offset="100%" stopColor="#E6DDD0" />
                 </linearGradient>
                 <linearGradient
                   id="silkRimGlow"
@@ -1038,9 +1038,9 @@ export function IntroLoader() {
                   x2="100%"
                   y2="0%"
                 >
-                  <stop offset="0%" stopColor="#dbbc80" stopOpacity="0.2" />
-                  <stop offset="40%" stopColor="#FAF6F0" stopOpacity="0.7" />
-                  <stop offset="100%" stopColor="#dbbc80" stopOpacity="0.1" />
+                  <stop offset="0%" stopColor="#E85A0C" stopOpacity="0.25" />
+                  <stop offset="40%" stopColor="#FF9A00" stopOpacity="0.55" />
+                  <stop offset="100%" stopColor="#AEAEAA" stopOpacity="0.2" />
                 </linearGradient>
               </defs>
             </motion.svg>
@@ -1066,10 +1066,10 @@ export function IntroLoader() {
                 delay: 0.2,
               }}
             >
-              <h2 className="font-serif uppercase text-[#dbbc80] font-normal text-base sm:text-lg md:text-xl lg:text-[22px] tracking-[0.32em] sm:tracking-[0.40em] leading-[1.8] sm:leading-[1.9] drop-shadow-[0_2px_12px_rgba(0,0,0,0.5)]">
-                Every Frame
+              <h2 className="font-serif uppercase text-[#292929] font-normal text-base sm:text-lg md:text-xl lg:text-[22px] tracking-[0.28em] sm:tracking-[0.36em] leading-[1.8] sm:leading-[1.9]">
+                Every Frame,
                 <br />
-                Has A Story
+                A Forever Memory
               </h2>
             </motion.div>
 

@@ -1,5 +1,5 @@
 /**
- * Centralized Image Configuration for Alpha Stories Photography Website
+ * Centralized Image Configuration for Amul Photography Website
  * 
  * Defines upload compression targets, delivery presets, responsive breakpoints,
  * and lazy-loading parameters to ensure optimal visual quality while operating

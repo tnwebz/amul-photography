@@ -23,8 +23,8 @@ export function isVideoUrl(url?: string | null): boolean {
 
 /**
  * Extracts Cloudinary public_id from a Cloudinary URL
- * Example: https://res.cloudinary.com/ddu0tdvh/image/upload/v174291823/alpha-studio/img1.jpg
- * returns: "alpha-studio/img1"
+ * Example: https://res.cloudinary.com/demo/image/upload/v174291823/amul-photography/img1.jpg
+ * returns: "amul-photography/img1"
  */
 export function getCloudinaryPublicId(url: string): string | null {
   if (!isCloudinaryUrl(url)) return null;

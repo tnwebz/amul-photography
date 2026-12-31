@@ -13,19 +13,18 @@ export interface AboutCardData {
 export const DEFAULT_ABOUT_CARDS: AboutCardData[] = [
   {
     id: 'card_1',
-    name: 'Mr. Alwin',
-    designation: 'PROPRIETOR & LEAD STORYTELLER',
+    name: 'Pasupathi',
+    designation: 'FOUNDER, AMUL PHOTOGRAPHY',
     quote:
-      'With an eye for emotion and a passion for storytelling, I capture authentic moments and transform them into timeless cinematic memories. Every frame is crafted with care, preserving genuine emotions, beautiful details, and fleeting moments so you can relive your most cherished memories for years to come.',
-    src: '/photo1.png',
+      'With an eye for genuine emotion and a dedication to timeless storytelling, every frame at Amul Photography is crafted with care—preserving authentic expressions, cherished traditions, and fleeting moments you can relive for generations.',
+    src: '',
   },
   {
     id: 'card_2',
-    name: 'Mr. X',
-    designation: 'PROPRIETOR & CREATIVE DIRECTOR',
-    quote:
-      "Behind every great photograph lies an unspoken narrative. Our dedication is to craft visual legacies that transcend time—blending editorial elegance with heartfelt candid moments to celebrate life's most meaningful chapters.",
-    src: '/photo2.png',
+    name: '',
+    designation: '',
+    quote: '',
+    src: '',
   },
   {
     id: 'card_3',
@@ -65,28 +64,28 @@ export interface HeroSlideText {
 
 export const DEFAULT_HERO_SLIDES_TEXT: Record<number, HeroSlideText> = {
   0: {
-    headlineTop: "Capture your",
-    headlineBottom: "memories",
+    headlineTop: "Every Frame,",
+    headlineBottom: "A Forever Memory",
     subtext:
-      "There is no such thing as a perfect love story or a perfect wedding. For exactly this reason, we love doing what we do.",
+      "Capturing the beauty of your special moments with timeless photography and meaningful storytelling.",
   },
   1: {
     headlineTop: "Timeless",
-    headlineBottom: "emotions",
+    headlineBottom: "Emotions",
     subtext:
-      "Every couple holds a unique rhythm and unspoken warmth. We frame authentic elegance so your moments never fade.",
+      "Every celebration holds an unspoken warmth. We frame authentic elegance so your cherished moments never fade.",
   },
   2: {
     headlineTop: "Cinematic",
-    headlineBottom: "stories",
+    headlineBottom: "Stories",
     subtext:
-      "Lighting, atmosphere, and intimate expressions crafted together into an enduring visual legacy of your grand celebration.",
+      "Natural light, refined composition, and genuine expressions woven into an enduring visual legacy.",
   },
   3: {
     headlineTop: "Cherished",
-    headlineBottom: "chapters",
+    headlineBottom: "Chapters",
     subtext:
-      "Preserving every laughter, every touch, and every tear with refined artistry for generations to come.",
+      "Preserving every smile, blessing, and heartfelt detail with quiet artistry for years to come.",
   },
 };
 
@@ -99,15 +98,15 @@ export interface SiteAssets {
   contactBackground?: string; // Cloudinary URL for ContactSection
   serviceCovers?: Record<string, string>; // category slug -> Cloudinary URL
   galleryCovers?: Record<string, string>; // category key -> Cloudinary URL
-  aboutPhotos?: Record<string, string>; // 'alwin' | 'x' -> Cloudinary URL
+  aboutPhotos?: Record<string, string>; // key -> Cloudinary URL
   aboutCards?: AboutCardData[]; // 5 cards for the About Us Section
   serviceOrder?: string[]; // ordered array of service slugs
   customServices?: CustomService[]; // admin-created catalog entries
   serviceDescriptions?: Record<string, { title: string; description: string }>; // overrides for titles/descriptions
 }
 
-const STORAGE_KEY = 'alpha_site_assets';
-const ASSETS_DOC_REF = doc(db, 'settings', 'site_assets');
+const STORAGE_KEY = 'amul_site_assets';
+const ASSETS_DOC_REF = doc(db, 'settings', 'amul_site_assets');
 
 export function useSiteAssets() {
   const [assets, setAssets] = useState<SiteAssets>(() => {

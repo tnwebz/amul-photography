@@ -10,6 +10,7 @@ import {
   DEFAULT_ABOUT_CARDS,
 } from "@/hooks/useSiteAssets";
 import { getOptimizedCloudinaryUrl } from "@/lib/cloudinary";
+import { BUSINESS_CONFIG } from "@/config/businessConfig";
 import { AboutEditModal } from "./AboutEditModal";
 
 interface AnimatedTestimonialsProps {
@@ -59,8 +60,8 @@ export const AnimatedTestimonials = ({
 
   const activeCard = cards[active] || cards[0] || {
     id: 'empty',
-    name: 'Alpha Stories',
-    designation: 'Creative Team',
+    name: BUSINESS_CONFIG.ownerName,
+    designation: BUSINESS_CONFIG.ownerRole,
     quote: '',
     src: '',
   };
@@ -111,17 +112,17 @@ export const AnimatedTestimonials = ({
                       }}
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#dbbc80] bg-[#FAF6F0] p-6 shadow-2xl transition-all">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#E5D7C5]/70 text-[#530000] mb-3 shadow-inner">
+                    <div className="flex h-full w-full flex-col items-center justify-center rounded-3xl border-2 border-dashed border-[#AEAEAA]/70 bg-[#F0EAE2]/90 p-6 shadow-xl transition-all">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#E85A0C] mb-3 shadow-sm border border-[#AEAEAA]/30">
                         <Camera className="h-7 w-7 stroke-[1.5]" />
                       </div>
-                      <span className="font-serif text-base font-bold text-[#241F20]">
-                        {card.name || `Box ${index + 1}`}
+                      <span className="font-serif text-lg font-bold text-[#292929]">
+                        {card.name || `Profile ${index + 1}`}
                       </span>
-                      <span className="mt-1 text-xs text-[#746A67] text-center font-medium">
+                      <span className="mt-1.5 text-xs text-[#5C5B57] text-center font-medium max-w-[200px]">
                         {isAdmin
-                          ? "Click 'Edit Box' below to add photo"
-                          : "Story Coming Soon"}
+                          ? "Click 'Edit Box' below to upload portrait"
+                          : "Portrait to be added soon"}
                       </span>
                     </div>
                   )}
@@ -136,7 +137,7 @@ export const AnimatedTestimonials = ({
               <button
                 type="button"
                 onClick={onEditBox}
-                className="flex items-center gap-1.5 rounded-full border border-[#530000]/40 bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#530000] shadow-sm transition-all hover:bg-[#530000] hover:text-white cursor-pointer"
+                className="flex items-center gap-1.5 rounded-full border border-[#E85A0C]/40 bg-white px-3.5 py-2 text-xs font-semibold text-[#E85A0C] shadow-sm transition-all hover:bg-[#E85A0C] hover:text-white cursor-pointer"
               >
                 <Edit3 className="h-3.5 w-3.5" />
                 <span>Admin: Edit Box {active + 1} Content & Photo</span>
@@ -178,15 +179,15 @@ export const AnimatedTestimonials = ({
               className="flex flex-col justify-between"
             >
               <div>
-                <h3 className="font-serif text-3xl font-bold tracking-tight text-[#241F20] sm:text-4xl">
+                <h3 className="font-serif text-3xl font-bold tracking-tight text-[#292929] sm:text-4xl">
                   {activeCard.name ||
                     (isAdmin ? `Box ${active + 1} (Empty)` : "Coming Soon")}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#530000]">
+                <p className="mt-2 text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#E85A0C]">
                   {activeCard.designation ||
-                    (isAdmin ? "No Designation Set" : "Alpha Stories")}
+                    (isAdmin ? "No Designation Set" : BUSINESS_CONFIG.businessName)}
                 </p>
-                <motion.p className="mt-6 text-base sm:text-lg leading-relaxed sm:leading-loose text-[#52525b] italic">
+                <motion.p className="mt-6 text-base sm:text-lg leading-relaxed sm:leading-loose text-[#5C5B57] italic">
                   {activeCard.quote
                     ? `"${activeCard.quote}"`
                     : isAdmin
@@ -203,14 +204,14 @@ export const AnimatedTestimonials = ({
               <button
                 onClick={handlePrev}
                 aria-label="Previous box"
-                className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#dbbc80] bg-white text-[#241F20] shadow-sm transition-all duration-300 hover:bg-[#530000] hover:border-[#530000] hover:text-white focus:outline-none cursor-pointer"
+                className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#AEAEAA]/60 bg-white text-[#292929] shadow-sm transition-all duration-300 hover:bg-[#E85A0C] hover:border-[#E85A0C] hover:text-white focus:outline-none cursor-pointer"
               >
                 <ArrowLeft className="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-1" />
               </button>
               <button
                 onClick={handleNext}
                 aria-label="Next box"
-                className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#dbbc80] bg-white text-[#241F20] shadow-sm transition-all duration-300 hover:bg-[#530000] hover:border-[#530000] hover:text-white focus:outline-none cursor-pointer"
+                className="group flex h-11 w-11 items-center justify-center rounded-full border border-[#AEAEAA]/60 bg-white text-[#292929] shadow-sm transition-all duration-300 hover:bg-[#E85A0C] hover:border-[#E85A0C] hover:text-white focus:outline-none cursor-pointer"
               >
                 <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
@@ -225,8 +226,8 @@ export const AnimatedTestimonials = ({
                   onClick={() => setActive(i)}
                   className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     i === active
-                      ? "w-7 bg-[#530000]"
-                      : "w-2.5 bg-[#dbbc80] hover:bg-[#530000]/50"
+                      ? "w-7 bg-[#E85A0C]"
+                      : "w-2.5 bg-[#AEAEAA]/50 hover:bg-[#E85A0C]/50"
                   }`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
@@ -239,7 +240,7 @@ export const AnimatedTestimonials = ({
                 <button
                   type="button"
                   onClick={onEditBox}
-                  className="flex items-center gap-1.5 rounded-full border border-[#530000]/30 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#530000] shadow-sm transition-all hover:bg-[#530000] hover:text-white cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-full border border-[#E85A0C]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#E85A0C] shadow-sm transition-all hover:bg-[#E85A0C] hover:text-white cursor-pointer"
                 >
                   <Edit3 className="h-3 w-3" />
                   <span>Edit Content</span>
@@ -289,23 +290,14 @@ export function AboutSection() {
         ? assets.aboutCards
         : DEFAULT_ABOUT_CARDS;
 
-    return rawList.map((card, idx) => {
-      const fallbackSrc =
-        idx === 0
-          ? assets.aboutPhotos?.alwin || "/photo1.png"
-          : idx === 1
-            ? assets.aboutPhotos?.x || "/photo2.png"
-            : "";
-
-      return {
-        id: card.id || `card_${idx + 1}`,
-        name: card.name ?? "",
-        designation: card.designation ?? "",
-        quote: card.quote ?? "",
-        src: card.src || (idx < 2 ? fallbackSrc : ""),
-      };
-    });
-  }, [assets.aboutCards, assets.aboutPhotos]);
+    return rawList.map((card, idx) => ({
+      id: card.id || `card_${idx + 1}`,
+      name: card.name ?? "",
+      designation: card.designation ?? "",
+      quote: card.quote ?? "",
+      src: card.src || "",
+    }));
+  }, [assets.aboutCards]);
 
   // Keep active index in bounds if cards change
   useEffect(() => {
@@ -337,34 +329,14 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative z-20 overflow-hidden bg-[#FAF6F0] px-4 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-t border-[#dbbc80]/40"
+      className="texture-crushed-paper relative z-20 overflow-hidden px-4 py-16 sm:px-8 sm:py-24 lg:px-12 lg:py-28 border-t border-[#AEAEAA]/30"
     >
-      {/* Animated grid background with subtle opacity */}
-      <style>
-        {`
-          @keyframes animate-grid {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 100% 50%; }
-          }
-          .animated-grid {
-            width: 200%;
-            height: 200%;
-            background-image: 
-              linear-gradient(to right, rgba(104,28,43,0.06) 1px, transparent 1px), 
-              linear-gradient(to bottom, rgba(104,28,43,0.06) 1px, transparent 1px);
-            background-size: 3rem 3rem;
-            animation: animate-grid 40s linear infinite alternate;
-          }
-        `}
-      </style>
-      <div className="animated-grid pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 opacity-25" />
-
       {/* Atmospheric ambient glow */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 30% 20%, rgba(104,28,43,0.035) 0%, transparent 70%)",
+            "radial-gradient(ellipse at 30% 20%, rgba(232, 90, 12, 0.04) 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -372,13 +344,15 @@ export function AboutSection() {
       <div className="relative mx-auto max-w-7xl">
         {/* Section Header */}
         <div className="mb-8 sm:mb-12 text-center">
-          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#241F20] sm:text-4xl lg:text-5xl">
-            The Visionaries Behind Alpha Stories
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#AEAEAA]/40 bg-white/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#E85A0C]">
+            <span>About Us</span>
+          </div>
+          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#292929] sm:text-4xl lg:text-5xl">
+            {BUSINESS_CONFIG.ownerName} — {BUSINESS_CONFIG.ownerRole}
           </h2>
-          <p className="mt-2.5 max-w-2xl mx-auto text-sm sm:text-base text-[#746A67]">
-            Meet our proprietors and creative artists who bring artistic
-            mastery, emotional depth, and unparalleled visual craftsmanship to
-            every story we capture.
+          <p className="mt-2.5 max-w-2xl mx-auto text-sm sm:text-base text-[#5C5B57]">
+            Dedicated to preserving authentic emotion, quiet elegance, and
+            meaningful stories in every frame.
           </p>
         </div>
 

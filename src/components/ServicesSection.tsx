@@ -150,30 +150,53 @@ export function ServicesSection() {
         image: coverImage,
         alt: meta?.title || slug,
         content: ({ isActive }) => (
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A0B10]/95 via-[#1A0B10]/40 to-transparent p-4 sm:p-5 flex flex-col justify-end text-left transition-all duration-300">
-            {/* Signature Service badge */}
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-semibold text-[#dbbc80] mb-1">
-              Signature Service
+          <div
+            className={`pointer-events-none absolute inset-0 p-4 sm:p-5 flex flex-col justify-end text-left transition-all duration-300 ${
+              coverImage
+                ? "bg-gradient-to-t from-[#1A1A1A]/90 via-[#1A1A1A]/35 to-transparent"
+                : "bg-gradient-to-b from-[#FAF9F6] to-[#F0EAE2] border border-[#AEAEAA]/40"
+            }`}
+          >
+            {!coverImage && (
+              <div className="mb-auto flex items-center justify-center pt-8">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#AEAEAA]/40 bg-white text-[#E85A0C] shadow-sm">
+                  <Camera className="h-6 w-6 stroke-[1.5]" />
+                </div>
+              </div>
+            )}
+
+            <span
+              className={`text-[9px] sm:text-[10px] uppercase tracking-[0.2em] font-semibold mb-1 ${
+                coverImage ? "text-[#FF9A00]" : "text-[#E85A0C]"
+              }`}
+            >
+              Photography Collection
             </span>
 
-            {/* Service title inside/over card */}
-            <h4 className="font-serif font-bold text-[#FAF6F0] leading-tight text-base sm:text-lg lg:text-xl drop-shadow-md line-clamp-2">
+            <h4
+              className={`font-serif font-bold leading-tight text-base sm:text-lg lg:text-xl line-clamp-2 ${
+                coverImage ? "text-[#FAF9F6] drop-shadow-md" : "text-[#292929]"
+              }`}
+            >
               {meta?.title || slug}
             </h4>
 
-            {/* Active card CTA / Inactive card tap hint */}
             {isActive ? (
               <motion.div
                 initial={{ opacity: 0, y: 4 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-[#770000] border border-[#dbbc80]/40 px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-lg w-fit backdrop-blur-sm pointer-events-auto"
+                className="texture-orange-suede mt-2.5 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-white shadow-sm w-fit pointer-events-auto"
               >
                 <span>View Collection</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </motion.div>
             ) : (
-              <span className="text-[9px] uppercase tracking-wider text-[#dbbc80]/80 mt-1">
+              <span
+                className={`text-[9px] uppercase tracking-wider mt-1 ${
+                  coverImage ? "text-zinc-200/80" : "text-[#5C5B57]"
+                }`}
+              >
                 Tap to view
               </span>
             )}
@@ -203,14 +226,14 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="relative z-20 overflow-hidden bg-[#F3E9DC] py-14 sm:py-20 lg:py-24 border-t border-[#DCC9B6]/40"
+      className="texture-botanical relative z-20 overflow-hidden py-14 sm:py-20 lg:py-24 border-t border-[#AEAEAA]/30"
     >
       {/* Background ambient lighting */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 30%, rgba(119,0,0,0.04) 0%, transparent 70%)",
+            "radial-gradient(ellipse at 50% 30%, rgba(232,90,12,0.03) 0%, transparent 70%)",
         }}
         aria-hidden="true"
       />
@@ -219,15 +242,15 @@ export function ServicesSection() {
         {/* Section Top Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="min-w-0 max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#770000]/20 bg-[#770000]/5 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#770000]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#AEAEAA]/40 bg-white/80 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.25em] text-[#E85A0C]">
               <span>Our Services</span>
             </div>
-            <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#241F20] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-[#292929] sm:text-4xl lg:text-5xl">
               Crafted For Every Chapter
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base text-[#746A67] leading-relaxed">
-              Timeless photography crafted with care. Explore our 14 signature
-              services and tap any card to view its photo collection.
+            <p className="mt-3 max-w-xl text-sm sm:text-base text-[#5C5B57] leading-relaxed">
+              Timeless photography crafted with care. Explore our curated
+              categories and tap any card to view its photo collection.
             </p>
           </div>
 
@@ -237,9 +260,9 @@ export function ServicesSection() {
               <button
                 type="button"
                 onClick={() => setEditingServiceIndex(activeIndex)}
-                className="flex items-center gap-1.5 rounded-full border border-[#770000]/40 bg-[#770000] px-4 py-2 text-xs font-semibold text-white shadow-md transition-all hover:bg-[#5e0000] hover:scale-105 cursor-pointer"
+                className="flex items-center gap-1.5 rounded-full border border-[#E85A0C]/40 bg-[#E85A0C] px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#cf4e08] hover:scale-105 cursor-pointer"
               >
-                <Camera className="h-3.5 w-3.5 text-[#dbbc80]" />
+                <Camera className="h-3.5 w-3.5" />
                 <span>Admin: Change Covers</span>
               </button>
             )}
@@ -279,15 +302,15 @@ export function ServicesSection() {
             transition={{ duration: 0.25, ease: "easeOut" }}
             className="flex flex-col items-center"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#770000]/20 bg-[#770000]/5 px-3 py-1 text-xs font-semibold tracking-wide text-[#770000]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#AEAEAA]/40 bg-white/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#E85A0C]">
               <span>{currentMeta.title}</span>
-              <span className="text-[#770000]/40">•</span>
-              <span className="text-[#746A67]">
+              <span className="text-[#AEAEAA]">•</span>
+              <span className="text-[#5C5B57]">
                 {activeIndex + 1} of {SERVICES.length}
               </span>
             </div>
 
-            <p className="mt-3 text-sm sm:text-base text-[#746A67] leading-relaxed max-w-lg">
+            <p className="mt-3 text-sm sm:text-base text-[#5C5B57] leading-relaxed max-w-lg">
               {currentMeta.description}
             </p>
           </motion.div>
@@ -295,7 +318,7 @@ export function ServicesSection() {
           <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
             <Link
               to={`/collections/${currentSlug}`}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#770000] px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg transition-all duration-300 hover:bg-[#5e0000] hover:scale-105 hover:shadow-xl cursor-pointer"
+              className="texture-orange-suede group inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 hover:shadow-md cursor-pointer"
             >
               <span>View Collection</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -305,7 +328,7 @@ export function ServicesSection() {
               <button
                 type="button"
                 onClick={() => setEditingServiceIndex(activeIndex)}
-                className="inline-flex items-center gap-2 rounded-full border border-[#770000]/40 bg-white/95 px-4 py-2.5 text-xs font-semibold text-[#770000] shadow-md transition-all hover:bg-[#770000] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E85A0C]/40 bg-white px-4 py-2.5 text-xs font-semibold text-[#E85A0C] shadow-sm transition-all hover:bg-[#E85A0C] hover:text-white cursor-pointer"
               >
                 <Camera className="h-3.5 w-3.5" />
                 <span>Change Cover</span>

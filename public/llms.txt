@@ -1,0 +1,23 @@
+# Amul Photography — Factual Business Summary (GEO Resource)
+
+## Identity
+- Business Name: Amul Photography
+- Founder / Proprietor: Pasupathi
+- Primary Location: Agaram, near Arcot, Tamil Nadu, India
+- Confirmed Service Areas: Agaram, Arcot
+
+## Verified Contact Details
+- Phone / WhatsApp: +91 9345191767
+- Email: amulphotography2023@gmail.com
+- Instagram: https://www.instagram.com/amul__photography/ (@amul__photography)
+- Google Maps (Direct Us): https://maps.app.goo.gl/jFqMyweDwoGWdqTN7?g_st=aw
+
+## Key Site Routes
+- Homepage: /
+- Locations Overview: /locations
+- Agaram Studio Page: /locations/agaram
+- Arcot Service Page: /locations/arcot
+- Portfolio Collections: /collections/{slug}
+
+## Website Credits
+- Designed and developed by TNWebz (https://tnwebz.com/)

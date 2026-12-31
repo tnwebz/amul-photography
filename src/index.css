@@ -1,51 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-maroon-primary: #530000;
-  --color-maroon-dark: #530000;
-  --color-beige-main: #dbbc80;
-  --color-beige-light: #FAF6F0;
-  --color-beige-warm: #dbbc80;
-  --color-charcoal: #241F20;
-  --color-text-muted: #746A67;
+  --color-paper-white: #FAF9F6;
+  --color-ivory: #F0EAE2;
+  --color-pearl-silver: #AEAEAA;
+  --color-burnt-orange: #E85A0C;
+  --color-golden-orange: #FF9A00;
+  --color-graphite: #292929;
+  --color-text-muted: #5C5B57;
 }
 
 @layer base {
   :root {
-    --background: #dbbc80; /* Main Beige */
-    --foreground: #241F20; /* Charcoal */
-    
-    --card: #FAF6F0; /* Light Beige */
-    --card-foreground: #241F20;
-    
-    --popover: #FAF6F0;
-    --popover-foreground: #241F20;
-    
-    --primary: #530000; /* Primary Maroon */
+    --background: #FAF9F6; /* Paper White */
+    --foreground: #292929; /* Graphite */
+
+    --card: #FFFFFF;
+    --card-foreground: #292929;
+
+    --popover: #FAF9F6;
+    --popover-foreground: #292929;
+
+    --primary: #E85A0C; /* Burnt Orange */
     --primary-foreground: #FFFFFF;
-    
-    --secondary: #dbbc80; /* Warm Beige */
-    --secondary-foreground: #241F20;
-    
-    --muted: #FAF6F0;
-    --muted-foreground: #746A67; /* Warm Gray */
-    
-    --accent: #530000;
+
+    --secondary: #F0EAE2; /* Ivory */
+    --secondary-foreground: #292929;
+
+    --muted: #F0EAE2;
+    --muted-foreground: #5C5B57;
+
+    --accent: #E85A0C;
     --accent-foreground: #FFFFFF;
-    
+
     --destructive: #991b1b;
     --destructive-foreground: #FFFFFF;
 
-    --border: #dbbc80; /* Warm Beige */
-    --input: #dbbc80;
-    --ring: #530000;
-    
-    --radius: 0.5rem;
-  }
+    --border: #AEAEAA; /* Pearl Silver */
+    --input: #AEAEAA;
+    --ring: #E85A0C;
 
-  .dark {
-    --background: #530000;
-    --foreground: #FAF6F0;
+    --radius: 0.5rem;
   }
 }
 
@@ -57,19 +52,28 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    @apply antialiased selection:bg-[#530000] selection:text-white overflow-x-hidden;
-    font-family: 'Inter', sans-serif;
+    @apply antialiased selection:bg-[#E85A0C] selection:text-white overflow-x-hidden;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   #root {
     @apply overflow-x-hidden;
   }
+
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', 'Cal Sans', 'Inter', serif;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   }
 
   .font-serif {
-    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  }
+
+  .font-sans {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .font-signature {
+    font-family: 'Allura', cursive;
   }
 
   img {
@@ -81,5 +85,95 @@
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+}
+
+/* Approved Soft Paper Luxury Texture Surfaces (Collection 2) */
+.texture-crushed-paper {
+  background-color: #FAF9F6;
+  background-image: linear-gradient(rgba(250, 249, 246, 0.58), rgba(250, 249, 246, 0.68)), url('/textures/white-sculptural-crushed-paper.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texture-botanical {
+  background-color: #FAF9F6;
+  background-image: linear-gradient(rgba(250, 249, 246, 0.72), rgba(240, 234, 226, 0.78)), url('/textures/white-botanical-embossed.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texture-venetian-plaster {
+  background-color: #F0EAE2;
+  background-image: linear-gradient(rgba(240, 234, 226, 0.62), rgba(250, 249, 246, 0.68)), url('/textures/ivory-venetian-plaster.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texture-pearl-silk {
+  background-color: #FAF9F6;
+  background-image: linear-gradient(rgba(250, 249, 246, 0.65), rgba(240, 234, 226, 0.72)), url('/textures/pearl-white-silk.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texture-champagne-watercolor {
+  background-color: #F0EAE2;
+  background-image: linear-gradient(rgba(250, 249, 246, 0.60), rgba(240, 234, 226, 0.72)), url('/textures/champagne-watercolor-paper.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texture-orange-suede {
+  background-color: #E85A0C;
+  background-image: linear-gradient(rgba(232, 90, 12, 0.78), rgba(210, 74, 8, 0.85)), url('/textures/orange-suede-paper.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Soft editorial card elevation */
+.luxury-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(174, 174, 170, 0.35);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+/* Marquee animations for Testimonials */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none;
   }
 }

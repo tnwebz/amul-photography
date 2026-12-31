@@ -1,7 +1,8 @@
 import { useSyncExternalStore, useCallback } from 'react';
 
-const ADMIN_STORAGE_KEY = 'isAdmin';
-const ADMIN_EVENT_NAME = 'alpha-admin-auth-change';
+const ADMIN_STORAGE_KEY = 'amul_isAdmin';
+const ADMIN_EVENT_NAME = 'amul-admin-auth-change';
+const ADMIN_PASSCODE = import.meta.env.VITE_ADMIN_PASSWORD || '111';
 
 function subscribe(callback: () => void) {
   window.addEventListener(ADMIN_EVENT_NAME, callback);
@@ -25,7 +26,7 @@ export function useAdmin() {
   const isAdmin = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const login = useCallback((password: string) => {
-    if (password === '111') {
+    if (password === ADMIN_PASSCODE) {
       sessionStorage.setItem(ADMIN_STORAGE_KEY, 'true');
       window.dispatchEvent(new Event(ADMIN_EVENT_NAME));
       return true;

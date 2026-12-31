@@ -11,12 +11,14 @@ export default async function handler(req: any, res: any) {
       return res.status(400).json({ error: 'Missing or invalid publicId parameter' });
     }
 
-    const cloudName = process.env.VITE_CLOUDINARY_CLOUD_NAME || process.env.CLOUDINARY_CLOUD_NAME || 'ddu0tdvh';
-    const apiKey = process.env.VITE_CLOUDINARY_API_KEY || process.env.CLOUDINARY_API_KEY || '514419284843772';
-    const apiSecret = process.env.CLOUDINARY_API_SECRET || process.env.VITE_CLOUDINARY_API_SECRET;
+    const cloudName = process.env.CLOUDINARY_CLOUD_NAME || process.env.VITE_CLOUDINARY_CLOUD_NAME;
+    const apiKey = process.env.CLOUDINARY_API_KEY || process.env.VITE_CLOUDINARY_API_KEY;
+    const apiSecret = process.env.CLOUDINARY_API_SECRET;
 
-    if (!apiSecret) {
-      return res.status(500).json({ error: 'Server configuration error: missing Cloudinary API secret' });
+    if (!cloudName || !apiKey || !apiSecret) {
+      return res.status(500).json({
+        error: 'Server configuration error: missing Cloudinary credentials',
+      });
     }
 
     const timestamp = Math.round(Date.now() / 1000);
@@ -35,7 +37,12 @@ export default async function handler(req: any, res: any) {
       body: formData,
     });
 
-    const result = await response.json();
+    const result = (await response.json()) as { error?: { message?: string } };
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: result?.error?.message || 'Failed to delete Cloudinary asset',
+      });
+    }
     return res.status(200).json(result);
   } catch (error: any) {
     console.error('[API delete-cloudinary] Error:', error);

@@ -15,9 +15,9 @@ export type CloudinaryUploadProps = {
   customErrorMessage?: string;
 };
 
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'ddu0tdvh';
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'alpha-studio';
-const API_KEY = import.meta.env.VITE_CLOUDINARY_API_KEY || '514419284843772';
+const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '';
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || '';
+const API_KEY = import.meta.env.VITE_CLOUDINARY_API_KEY || '';
 
 export function CloudinaryUpload({
   onUploadSuccess,
@@ -95,6 +95,11 @@ export function CloudinaryUpload({
       return;
     }
 
+    if (!CLOUD_NAME || !UPLOAD_PRESET) {
+      setErrorMessage('Cloudinary is not configured. Please check VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET.');
+      return;
+    }
+
     setUploading(true);
 
     try {
@@ -133,6 +138,7 @@ export function CloudinaryUpload({
         const formData = new FormData();
         formData.append('file', fileToUpload);
         formData.append('upload_preset', UPLOAD_PRESET);
+        formData.append('tags', 'amul-photography');
         if (API_KEY) {
           formData.append('api_key', API_KEY);
         }
@@ -170,8 +176,8 @@ export function CloudinaryUpload({
   const displayButtonText = buttonText || (uploading ? (statusMessage || 'Processing...') : maxFiles === 1 ? 'Upload Image' : 'Upload Photos');
 
   return (
-    <div className={`flex flex-col items-center gap-3 rounded-xl border border-[#DCC9B6] bg-[#FAF6F0] ${compact ? 'p-3' : 'p-6'} shadow-sm w-full`}>
-      <h3 className="font-serif text-sm sm:text-base font-semibold text-[#241F20] text-center">
+    <div className={`flex flex-col items-center gap-3 rounded-xl border border-[#AEAEAA]/40 bg-[#FAF9F6] ${compact ? 'p-3' : 'p-6'} shadow-sm w-full`}>
+      <h3 className="font-serif text-sm sm:text-base font-semibold text-[#292929] text-center">
         {displayTitle}
       </h3>
 
@@ -198,7 +204,7 @@ export function CloudinaryUpload({
           ref={fileInputRef}
           onChange={handleFileChange}
           disabled={uploading}
-          className="w-full rounded border border-[#DCC9B6] bg-white px-3 py-1.5 text-xs sm:text-sm text-[#241F20] focus:border-[#770000] focus:outline-none file:mr-2 file:rounded-md file:border-0 file:bg-[#770000]/10 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-[#770000] hover:file:bg-[#770000]/20 cursor-pointer disabled:opacity-50"
+          className="w-full rounded border border-[#AEAEAA]/50 bg-white px-3 py-1.5 text-xs sm:text-sm text-[#292929] focus:border-[#E85A0C] focus:outline-none file:mr-2 file:rounded-md file:border-0 file:bg-[#E85A0C]/10 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-[#E85A0C] hover:file:bg-[#E85A0C]/20 cursor-pointer disabled:opacity-50"
         />
 
         {/* Informative compression badge */}
@@ -217,7 +223,7 @@ export function CloudinaryUpload({
 
       {/* Progress Status Message */}
       {uploading && statusMessage && (
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#770000] animate-pulse">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#E85A0C] animate-pulse">
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
           <span>{statusMessage}</span>
         </div>
@@ -235,7 +241,7 @@ export function CloudinaryUpload({
         type="button"
         onClick={handleUpload}
         disabled={uploading}
-        className="flex items-center justify-center gap-2 rounded-lg bg-[#770000] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-[#880000] disabled:opacity-50 shadow-sm cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+        className="flex items-center justify-center gap-2 rounded-lg bg-[#E85A0C] px-5 py-2 text-xs sm:text-sm font-semibold text-white transition-all hover:bg-[#cf4e08] disabled:opacity-50 shadow-sm cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
       >
         {uploading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         <span>{displayButtonText}</span>

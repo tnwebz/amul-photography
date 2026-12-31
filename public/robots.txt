@@ -1,0 +1,5 @@
+# NOTE: Update Sitemap URL once the production domain is finalized
+User-agent: *
+Allow: /
+
+Sitemap: https://amul-photography.example.com/sitemap.xml

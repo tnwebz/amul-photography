@@ -90,11 +90,11 @@ export function HeroTextEditModal({
   return (
     <AnimatePresence>
       <div
-        className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 overflow-y-auto"
+        className="fixed inset-0 z-[10000] flex items-center justify-center bg-[#292929]/55 backdrop-blur-md p-4 overflow-y-auto"
         onClick={onClose}
       >
         <motion.div
-          className="relative w-full max-w-xl rounded-2xl border border-[#530000]/50 bg-[#1D0A0F] text-[#FAF6F0] shadow-2xl overflow-hidden my-auto"
+          className="relative w-full max-w-xl rounded-2xl border border-[#AEAEAA]/50 bg-[#FAF9F6] text-[#292929] shadow-2xl overflow-hidden my-auto"
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -102,16 +102,16 @@ export function HeroTextEditModal({
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#530000]/40 bg-[#15070B] px-5 pt-5 pb-4 sm:px-6">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-[#AEAEAA]/40 bg-[#F0EAE2] px-5 pt-5 pb-4 sm:px-6">
             <div className="min-w-0 flex-1">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#530000]/60 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#dbbc80]">
-                <Type className="h-3 w-3 text-[#dbbc80]" />
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-[#E85A0C]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E85A0C]">
+                <Type className="h-3 w-3 text-[#E85A0C]" />
                 <span>Hero Typography Editor</span>
               </div>
-              <h3 className="mt-1.5 font-serif text-lg font-bold text-[#FAF6F0]">
+              <h3 className="mt-1.5 font-serif text-lg font-bold text-[#292929]">
                 Customize Slide {activeSlide + 1} Text
               </h3>
-              <p className="text-xs text-[#dbbc80]/80 mt-0.5">
+              <p className="text-xs text-[#5C5B57] mt-0.5">
                 Edit headlines and story subtext shown on Slide {activeSlide + 1}.
               </p>
             </div>
@@ -119,7 +119,7 @@ export function HeroTextEditModal({
             <button
               type="button"
               onClick={onClose}
-              className="shrink-0 rounded-full bg-white/10 p-2 text-zinc-300 hover:bg-red-600 hover:text-white transition-all cursor-pointer"
+              className="shrink-0 rounded-full bg-[#F0EAE2] p-2 text-[#292929] hover:bg-red-600 hover:text-white transition-all cursor-pointer"
               aria-label="Close modal"
             >
               <X className="h-4 w-4" />
@@ -127,8 +127,8 @@ export function HeroTextEditModal({
           </div>
 
           {/* Slide Switcher Tabs */}
-          <div className="flex items-center gap-2 border-b border-[#530000]/30 bg-[#120509] px-5 py-2.5 sm:px-6 overflow-x-auto">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80] shrink-0 mr-1">
+          <div className="flex items-center gap-2 border-b border-[#AEAEAA]/30 bg-white px-5 py-2.5 sm:px-6 overflow-x-auto">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C] shrink-0 mr-1">
               Select Slide:
             </span>
             {Array.from({ length: slidesCount }).map((_, idx) => (
@@ -138,8 +138,8 @@ export function HeroTextEditModal({
                 onClick={() => handleSlideChange(idx)}
                 className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer shrink-0 ${
                   activeSlide === idx
-                    ? "bg-[#530000] text-white shadow-md border border-[#dbbc80]/40 ring-1 ring-[#dbbc80]/60"
-                    : "bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#E85A0C] text-white shadow-md border border-[#E85A0C]/40 ring-1 ring-[#E85A0C]/40"
+                    : "bg-white text-[#5C5B57] hover:bg-[#F0EAE2] hover:text-[#292929]"
                 }`}
               >
                 <span>Slide {idx + 1}</span>
@@ -155,79 +155,79 @@ export function HeroTextEditModal({
             {/* Top Headline */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
                   Top Main Headline
                 </label>
-                <span className="text-[10px] text-zinc-400">e.g. Capture your</span>
+                <span className="text-[10px] text-[#5C5B57]">e.g. Capture your</span>
               </div>
               <input
                 type="text"
                 value={headlineTop}
                 onChange={(e) => setHeadlineTop(e.target.value)}
                 placeholder="Capture your"
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#dbbc80]/60 focus:outline-none focus:ring-1 focus:ring-[#dbbc80]/60 transition-all font-serif"
+                className="w-full rounded-xl border border-[#AEAEAA]/35 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/60 focus:outline-none focus:ring-1 focus:ring-[#E85A0C]/40 transition-all font-serif"
               />
             </div>
 
             {/* Bottom Highlight Headline */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
                   Bottom Highlight Keyword / Headline
                 </label>
-                <span className="text-[10px] text-zinc-400">e.g. memories</span>
+                <span className="text-[10px] text-[#5C5B57]">e.g. memories</span>
               </div>
               <input
                 type="text"
                 value={headlineBottom}
                 onChange={(e) => setHeadlineBottom(e.target.value)}
                 placeholder="memories"
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:border-[#dbbc80]/60 focus:outline-none focus:ring-1 focus:ring-[#dbbc80]/60 transition-all font-serif italic"
+                className="w-full rounded-xl border border-[#AEAEAA]/35 bg-white px-3.5 py-2.5 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/60 focus:outline-none focus:ring-1 focus:ring-[#E85A0C]/40 transition-all font-serif italic"
               />
             </div>
 
             {/* Story Subtext */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                <label className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
                   Story / Description Subtext
                 </label>
-                <span className="text-[10px] text-zinc-400">{subtext.length} chars</span>
+                <span className="text-[10px] text-[#5C5B57]">{subtext.length} chars</span>
               </div>
               <textarea
                 value={subtext}
                 onChange={(e) => setSubtext(e.target.value)}
                 rows={3}
                 placeholder="There is no such thing as a perfect love story or a perfect wedding. For exactly this reason, we love doing what we do."
-                className="w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:border-[#dbbc80]/60 focus:outline-none focus:ring-1 focus:ring-[#dbbc80]/60 transition-all resize-none leading-relaxed"
+                className="w-full rounded-xl border border-[#AEAEAA]/35 bg-white px-3.5 py-2.5 text-xs sm:text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/60 focus:outline-none focus:ring-1 focus:ring-[#E85A0C]/40 transition-all resize-none leading-relaxed"
               />
             </div>
 
             {/* Live Visual Preview */}
-            <div className="rounded-xl border border-white/10 bg-black/50 p-4 relative overflow-hidden">
-              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#dbbc80] mb-2">
-                <Sparkles className="h-3 w-3 text-[#dbbc80]" />
+            <div className="rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2] p-4 relative overflow-hidden">
+              <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#E85A0C] mb-2">
+                <Sparkles className="h-3 w-3 text-[#E85A0C]" />
                 <span>Live Typography Preview (Slide {activeSlide + 1})</span>
               </div>
-              <div className="space-y-2 border-l-2 border-[#530000] pl-3 py-1">
+              <div className="space-y-2 border-l-2 border-[#E85A0C] pl-3 py-1">
                 <h4 className="font-serif text-xl sm:text-2xl text-white font-normal leading-tight">
                   {headlineTop || "Capture your"}
                 </h4>
-                <p className="text-xs text-zinc-300 leading-relaxed max-w-md">
+                <p className="text-xs text-[#292929] leading-relaxed max-w-md">
                   {subtext || "There is no such thing as a perfect love story..."}
                 </p>
-                <div className="font-serif text-lg sm:text-xl text-[#FAF6F0] font-normal leading-none pt-1">
+                <div className="font-serif text-lg sm:text-xl text-[#292929] font-normal leading-none pt-1">
                   {headlineBottom || "memories"}
                 </div>
               </div>
             </div>
 
             {/* Actions */}
-            <div className="flex items-center justify-between pt-3 border-t border-[#530000]/30 gap-3">
+            <div className="flex items-center justify-between pt-3 border-t border-[#AEAEAA]/30 gap-3">
               <button
                 type="button"
                 onClick={handleReset}
-                className="flex items-center gap-1.5 text-xs text-[#dbbc80] hover:text-white transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 text-xs text-[#E85A0C] hover:text-white transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset to default</span>
@@ -237,14 +237,14 @@ export function HeroTextEditModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+                  className="rounded-xl border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#292929] hover:bg-[#F0EAE2] hover:text-white transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="flex items-center gap-1.5 rounded-xl bg-[#530000] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#880000] hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="flex items-center gap-1.5 rounded-xl bg-[#E85A0C] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-lg transition-all hover:bg-[#cf4e08] hover:scale-105 active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                   {savedSuccess ? (
                     <>

@@ -2,84 +2,107 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo2.png" />
-    <link rel="shortcut icon" href="/logo2.png" />
-    <link rel="apple-touch-icon" href="/logo2.png" />
+    <link rel="icon" type="image/png" href="/textures/Amul_Photography_Logo.png" />
+    <link rel="shortcut icon" type="image/png" href="/textures/Amul_Photography_Logo.png" />
+    <link rel="apple-touch-icon" href="/textures/Amul_Photography_Logo.png" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <!-- NOTE: Update canonical URL once the production domain is finalized -->
+    <link rel="canonical" href="https://amul-photography.example.com/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>Alpha stories studio | Premier Photography & Cinematic Visuals</title>
+
+    <title>Amul Photography | Photography Studio in Agaram, Arcot</title>
+    <meta
+      name="description"
+      content="Amul Photography in Agaram, near Arcot, captures your special moments through professional photography. Explore our portfolio and contact Pasupathi for enquiries."
+    />
+
+    <!-- Regional Geo Metadata (verified town/region only) -->
+    <meta name="geo.region" content="IN-TN" />
+    <meta name="geo.placename" content="Agaram, Arcot, Tamil Nadu" />
+
+    <!-- Open Graph / Social Metadata (Update og:url once production domain is finalized) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Amul Photography | Photography Studio in Agaram, Arcot" />
+    <meta
+      property="og:description"
+      content="Amul Photography in Agaram, near Arcot, captures your special moments through professional photography. Explore our portfolio and contact Pasupathi for enquiries."
+    />
+    <meta property="og:image" content="/textures/Amul_Photography_Logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amul Photography | Photography Studio in Agaram, Arcot" />
+    <meta
+      name="twitter:description"
+      content="Amul Photography in Agaram, near Arcot, captures your special moments through professional photography. Explore our portfolio and contact Pasupathi for enquiries."
+    />
+
     <!-- GSAP & MotionPathPlugin for Cinematic Animations -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
-    <!-- Geo Meta Tags: firmly plants domain authority in Chengalpattu -->
-    <meta name="geo.region" content="IN-TN" />
-    <meta name="geo.placename" content="Chengalpattu, Tamil Nadu" />
-    <meta name="geo.position" content="12.6939;79.9757" />
-    <meta name="ICBM" content="12.6939, 79.9757" />
 
-    <!-- Structured Data (JSON-LD): PhotographyStudio + TNWebz Knowledge Graph Link -->
+    <!-- Structured Data (JSON-LD): LocalBusiness / PhotographyStudio, Organization, WebSite & TNWebz -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "PhotographyStudio",
-      "name": "Alpha Stories Studio",
-      "description": "A premium wedding photography studio based in Chengalpattu, capturing timeless moments with cinematic artistry.",
-      "url": "https://alphastories.tnwebz.com",
-      "telephone": "+91-9629238744",
-      "email": "alphastoriesstudio@gmail.com",
-      "founder": {
-        "@type": "Person",
-        "name": "Alwin.E"
-      },
-      "location": {
-        "@type": "Place",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "NO: 45/1108/D Thimmavaram, Kanchipuram high road",
-          "addressLocality": "Chengalpattu",
-          "addressRegion": "TN",
-          "postalCode": "603001",
-          "addressCountry": "IN"
-        },
-        "description": "Near VAO office Thimmavaram",
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "12.6939",
-          "longitude": "79.9757"
-        }
-      },
-      "sameAs": [
-        "https://www.instagram.com/stories_by_alpha/"
-      ],
-      "creator": {
-        "@type": "WebDesignCompany",
-        "name": "TNWebz",
-        "url": "https://tnwebz.com",
-        "description": "Top Website Developers and Website Designers and App Designers in Chengalpattu, Tamil Nadu",
-        "location": {
-          "@type": "Place",
+      "@graph": [
+        {
+          "@type": ["PhotographyStudio", "LocalBusiness"],
+          "@id": "https://amul-photography.example.com/#business",
+          "name": "Amul Photography",
+          "description": "Amul Photography in Agaram, near Arcot, Tamil Nadu, captures weddings, portraits, and special celebrations with timeless photography.",
+          "url": "https://amul-photography.example.com/",
+          "logo": "https://amul-photography.example.com/textures/Amul_Photography_Logo.png",
+          "image": "https://amul-photography.example.com/textures/Amul_Photography_Logo.png",
+          "telephone": "+91-9345191767",
+          "email": "amulphotography2023@gmail.com",
+          "founder": {
+            "@type": "Person",
+            "name": "Pasupathi"
+          },
           "address": {
             "@type": "PostalAddress",
-            "addressLocality": "Chengalpattu",
-            "addressRegion": "TN",
+            "addressLocality": "Agaram",
+            "addressRegion": "Tamil Nadu",
             "addressCountry": "IN"
+          },
+          "areaServed": [
+            { "@type": "Place", "name": "Agaram, Tamil Nadu, India" },
+            { "@type": "Place", "name": "Arcot, Tamil Nadu, India" }
+          ],
+          "hasMap": "https://maps.app.goo.gl/jFqMyweDwoGWdqTN7?g_st=aw",
+          "sameAs": [
+            "https://www.instagram.com/amul__photography/"
+          ],
+          "creator": {
+            "@type": "Organization",
+            "name": "TNWebz",
+            "url": "https://tnwebz.com/"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://amul-photography.example.com/#website",
+          "url": "https://amul-photography.example.com/",
+          "name": "Amul Photography",
+          "publisher": {
+            "@id": "https://amul-photography.example.com/#business"
           }
         }
-      }
+      ]
     }
     </script>
 
-    <!-- Eliminate 0.2s homepage flash before intro loader mounts -->
+    <!-- Eliminate initial homepage flash before intro loader mounts -->
     <script>
       (function() {
         try {
-          var seen = sessionStorage.getItem('alpha-stories-intro-seen-v3');
+          var seen = sessionStorage.getItem('amul-intro-seen-v1');
           var searchParams = new URLSearchParams(window.location.search);
           var force = searchParams.get('intro') === 'true' || window.location.hash === '#intro';
           if (!seen || force) {
@@ -91,7 +114,7 @@
     <style>
       html.intro-active body {
         overflow: hidden !important;
-        background-color: #530000 !important;
+        background-color: #FAF9F6 !important;
       }
       html.intro-active #root > *:not([aria-hidden="true"]) {
         visibility: hidden !important;

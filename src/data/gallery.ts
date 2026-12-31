@@ -38,127 +38,126 @@ export const SERVICE_META: Record<
   birthday: {
     title: "Birthday Party",
     description:
-      "We provide a professional photography service and have many years of experience capturing joyous celebrations.",
-    image: "/SAMPLE PICS/SAMPLE PICS/006 BIRTHDAY/0 (1) (website).jpg",
+      "Joyous celebrations, candid smiles, and milestone birthday memories captured with warmth.",
+    image: "",
   },
   hindu_wedding: {
     title: "Hindu Wedding",
     description:
-      "We believe wedding photography should be unscripted, fun, and timeless.",
-    image: "/SAMPLE PICS/SAMPLE PICS/002 HINDU WEDDING/0 (1).jpg",
+      "Sacred rituals, heartfelt emotions, and timeless wedding photography crafted with care.",
+    image: "",
   },
   christian_wedding: {
     title: "Christian Wedding",
     description:
-      "Beautifully capturing the sacred vows and cherished moments of your special day.",
-    image: "/chr1.png",
+      "Gracefully capturing sacred vows, elegant ceremonies, and cherished moments of your special day.",
+    image: "",
   },
   naming_ceremony: {
     title: "Naming Ceremony",
     description:
       "Welcoming your little one with joy, blessings, and unforgettable family moments.",
-    image: "/SAMPLE PICS/SAMPLE PICS/005A NAMING CEREMONY/0 (1) (website).jpg",
+    image: "",
   },
   engagement: {
     title: "Engagement Ceremony",
     description:
-      "Celebrate the beginning of your forever with stunning and intimate portraits.",
-    image: "/SAMPLE PICS/SAMPLE PICS/003 ENGAGEMENT/0 (1) (website).jpg",
+      "Celebrate the beginning of your forever with refined and intimate portraits.",
+    image: "",
   },
   housewarming: {
     title: "Housewarming Ceremony",
-    description: "Capturing the warmth and joy of stepping into your new home.",
-    image: "/SAMPLE PICS/SAMPLE PICS/011 HOUSE WARMING/0 (1) (website).jpg",
+    description: "Capturing the warmth, blessings, and joy of stepping into your new home.",
+    image: "",
   },
   puberty: {
     title: "Puberty Ceremony",
     description:
       "Honoring milestone traditions with vibrant and heartfelt photography.",
-    image: "/SAMPLE PICS/SAMPLE PICS/012 PUBERTY CEREMONY/0 (1) (website).jpg",
+    image: "",
   },
   aldhi: {
     title: "Aldhi",
     description:
-      "Capturing the vibrant moments, joy, and laughter of your traditional Aldhi ceremony.",
-    image: "/SAMPLE PICS/SAMPLE PICS/004 ALDHI/001 (website).jpg",
+      "Capturing the vibrant colors, joy, and laughter of your traditional Aldhi ceremony.",
+    image: "",
   },
   reception: {
     title: "Reception",
     description:
       "Capturing the elegance, celebrations, and joyous moments of your wedding reception.",
-    image: "/SAMPLE PICS/SAMPLE PICS/001 RECEPTION/0 (1).jpg",
+    image: "",
   },
   bangle_ceremony: {
     title: "Bangle Ceremony",
     description:
-      "Celebrating love, expectations, and motherly blessings with beautiful, traditional bangle ceremony portraits.",
-    image: "/SAMPLE PICS/SAMPLE PICS/005 BANGLE CEREMONY/0 (1) (website).jpg",
+      "Celebrating love, anticipation, and family blessings with timeless bangle ceremony portraits.",
+    image: "",
   },
   salangai_poojai: {
     title: "Salangai Poojai",
     description:
-      "Documenting the auspicious musical milestone and expressive dance performances with grace and focus.",
-    image:
-      "/SAMPLE PICS/SAMPLE PICS/014 SALANGAI POOJAI/013 copy (website).jpg",
+      "Documenting the auspicious classical milestone and expressive performances with grace.",
+    image: "",
   },
   maternity: {
     title: "Maternity Photography",
     description:
-      "Celebrate the beauty of motherhood with elegant, heartfelt portraits in a relaxed and comfortable session.",
-    image: "/SAMPLE PICS/SAMPLE PICS/005 BANGLE CEREMONY/0 (6) (website).jpg",
+      "Celebrate the beauty of motherhood with serene, heartfelt portraits in a relaxed session.",
+    image: "",
   },
   model_shoot: {
     title: "Model Shoot",
     description:
-      "High-fashion, portfolio, and commercial modeling shoots crafted with studio lighting and editorial flair.",
-    image: "/mod.JPG",
+      "Editorial, portfolio, and commercial modeling shoots crafted with refined lighting.",
+    image: "",
   },
   gift_items: {
-    title: "GIFT Items",
+    title: "Gift Items",
     description:
-      "Customized photo gifts, personalized keepsakes, frames, and memorable merchandise.",
-    image: "/SAMPLE PICS/SAMPLE PICS/016 GIFT ITEMS/0 (1) (website).jpg",
+      "Customized photo gifts, personalized keepsakes, frames, and memorable prints.",
+    image: "",
   },
   outdoor: {
     title: "Outdoor Photography",
     description:
       "Captivating outdoor portraits, scenic pre-wedding shoots, and natural light photography.",
-    image: "/SAMPLE PICS/SAMPLE PICS/009 OUTDOOR/0 (10) (website).jpg",
+    image: "",
   },
   candid: {
     title: "Candid Moments",
     description:
       "Unscripted moments, genuine smiles, and heartfelt emotional captures.",
-    image: "/SAMPLE PICS/SAMPLE PICS/003 ENGAGEMENT/0 (2) (website).jpg",
+    image: "",
   },
   events: {
     title: "Events & Celebrations",
     description:
-      "Celebratory gatherings, grand receptions, cultural milestones, and party moments.",
-    image: "/SAMPLE PICS/SAMPLE PICS/001 RECEPTION/0 (6).jpg",
+      "Celebratory gatherings, grand receptions, cultural milestones, and special occasions.",
+    image: "",
   },
   others: {
     title: "Modeling & Gift Collections",
     description:
-      "Fashion modeling shoots, commercial portfolios, customized gifts, and special projects.",
-    image: "/SAMPLE PICS/SAMPLE PICS/015 MODEL SHOOT/DSC05120 (website).JPG",
+      "Editorial modeling shoots, customized gifts, and bespoke photography projects.",
+    image: "",
   },
   candid_videos: {
     title: "Candid Videos",
     description:
       "Cinematic wedding films, candid highlight teasers, and high-definition video coverage.",
-    image: "/cand.png",
+    image: "",
   },
   drone_videos: {
     title: "Drone Shorts",
     description:
-      "Breathtaking 4K aerial videography, cinematic venue flythroughs, and stunning landscape perspectives.",
-    image: "/dr.png",
+      "4K aerial videography, cinematic venue flythroughs, and sweeping landscape perspectives.",
+    image: "",
   },
   drone_shorts: {
     title: "Drone Shorts",
     description:
-      "Breathtaking 4K aerial videography, cinematic venue flythroughs, and stunning landscape perspectives.",
-    image: "/dr.png",
+      "4K aerial videography, cinematic venue flythroughs, and sweeping landscape perspectives.",
+    image: "",
   },
 };

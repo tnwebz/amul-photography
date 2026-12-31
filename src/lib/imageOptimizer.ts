@@ -110,7 +110,7 @@ export async function compressImageForUpload(
   ) {
     if (import.meta.env.DEV) {
       console.log(
-        `%c[Alpha Optimizer]%c Image "${file.name}" is already optimized (${originalSizeKB} KB). Uploading as-is.`,
+        `%c[Amul Optimizer]%c Image "${file.name}" is already optimized (${originalSizeKB} KB). Uploading as-is.`,
         'color: #059669; font-weight: bold;',
         'color: inherit;'
       );
@@ -199,7 +199,7 @@ export async function compressImageForUpload(
       compressedDimensions: finalDims,
     };
 
-    console.groupCollapsed(`%c[Alpha Optimizer]%c ${file.name} (${reduction}% smaller)`, 'color: #059669; font-weight: bold;', 'color: inherit;');
+    console.groupCollapsed(`%c[Amul Optimizer]%c ${file.name} (${reduction}% smaller)`, 'color: #059669; font-weight: bold;', 'color: inherit;');
     console.log(`Original:   ${(originalSizeKB / 1024).toFixed(2)} MB (${originalDims.width}×${originalDims.height})`);
     console.log(`Optimized:  ${finalSizeKB} KB (${finalDims.width}×${finalDims.height})`);
     console.log(`Reduction:  ${reduction}%`);

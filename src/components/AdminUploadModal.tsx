@@ -87,16 +87,16 @@ function ReorderPanel({
   };
 
   return (
-    <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
+    <div className="mt-4 rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2]/60 p-3">
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
           Drag to Reorder Services
         </span>
         <button
           type="button"
           onClick={handleSave}
           disabled={saving}
-          className="rounded-full bg-[#530000] px-3 py-1 text-[11px] font-bold text-white transition-all hover:bg-[#530000] disabled:opacity-60 cursor-pointer"
+          className="rounded-full bg-[#E85A0C] px-3 py-1 text-[11px] font-bold text-white transition-all hover:bg-[#E85A0C] disabled:opacity-60 cursor-pointer"
         >
           {saving ? "Saving…" : "Save Order"}
         </button>
@@ -113,12 +113,12 @@ function ReorderPanel({
             onDragOver={(e) => e.preventDefault()}
             className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 cursor-grab active:cursor-grabbing transition-all select-none ${
               draggingIdx === idx
-                ? "border-[#dbbc80] bg-[#530000]/60 scale-[1.02] shadow-lg"
-                : "border-white/10 bg-black/40 hover:border-white/20"
+                ? "border-[#E85A0C] bg-[#E85A0C]/10 scale-[1.02] shadow-lg"
+                : "border-[#AEAEAA]/35 bg-white hover:border-[#AEAEAA]/45"
             }`}
           >
-            <GripVertical className="h-4 w-4 shrink-0 text-zinc-500" />
-            <div className="h-8 w-10 shrink-0 overflow-hidden rounded-lg bg-black/50 border border-white/10">
+            <GripVertical className="h-4 w-4 shrink-0 text-[#5C5B57]" />
+            <div className="h-8 w-10 shrink-0 overflow-hidden rounded-lg bg-[#F0EAE2] border border-[#AEAEAA]/35">
               {slide.imageUrl ? (
                 <img
                   src={slide.imageUrl}
@@ -128,14 +128,14 @@ function ReorderPanel({
                 />
               ) : (
                 <div className="h-full w-full flex items-center justify-center">
-                  <ImageIcon className="h-3 w-3 text-zinc-600" />
+                  <ImageIcon className="h-3 w-3 text-[#AEAEAA]" />
                 </div>
               )}
             </div>
-            <span className="text-xs font-semibold text-[#FAF6F0] truncate flex-1">
+            <span className="text-xs font-semibold text-[#292929] truncate flex-1">
               {slide.label}
             </span>
-            <span className="text-[10px] text-zinc-500 shrink-0">#{idx + 1}</span>
+            <span className="text-[10px] text-[#5C5B57] shrink-0">#{idx + 1}</span>
           </div>
         ))}
       </div>
@@ -196,15 +196,15 @@ function CreateCatalogPanel({
   };
 
   return (
-    <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
-      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+    <div className="mt-4 rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2]/60 p-3">
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
         Create New Catalog Box
       </span>
 
       <div className="mt-3 flex flex-col gap-2.5">
         {/* Title */}
         <div>
-          <label className="text-[10px] uppercase tracking-wider text-zinc-400">
+          <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">
             Category Title *
           </label>
           <input
@@ -212,13 +212,13 @@ function CreateCatalogPanel({
             value={form.title}
             onChange={handleTitleChange}
             placeholder="e.g. Pre-Wedding Shoot"
-            className="mt-1 w-full rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-sm text-white placeholder-zinc-600 focus:border-[#dbbc80]/40 focus:outline-none"
+            className="mt-1 w-full rounded-lg bg-white border border-[#AEAEAA]/50 px-3 py-2 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/40 focus:outline-none"
           />
         </div>
 
         {/* Auto slug */}
         <div>
-          <label className="text-[10px] uppercase tracking-wider text-zinc-400">
+          <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">
             URL Slug (auto)
           </label>
           <input
@@ -227,13 +227,13 @@ function CreateCatalogPanel({
             onChange={(e) =>
               setForm((f) => ({ ...f, slug: slugify(e.target.value) }))
             }
-            className="mt-1 w-full rounded-lg bg-black/30 border border-white/10 px-3 py-2 text-xs text-zinc-400 font-mono focus:border-[#dbbc80]/40 focus:outline-none"
+            className="mt-1 w-full rounded-lg bg-white border border-[#AEAEAA]/35 px-3 py-2 text-xs text-[#5C5B57] font-mono focus:border-[#E85A0C]/40 focus:outline-none"
           />
         </div>
 
         {/* Description */}
         <div>
-          <label className="text-[10px] uppercase tracking-wider text-zinc-400">
+          <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">
             Description *
           </label>
           <textarea
@@ -243,22 +243,22 @@ function CreateCatalogPanel({
             }
             rows={2}
             placeholder="Short description of this service…"
-            className="mt-1 w-full resize-none rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-sm text-white placeholder-zinc-600 focus:border-[#dbbc80]/40 focus:outline-none"
+            className="mt-1 w-full resize-none rounded-lg bg-white border border-[#AEAEAA]/50 px-3 py-2 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/40 focus:outline-none"
           />
         </div>
 
         {/* Cover Image Upload */}
         <div>
-          <label className="text-[10px] uppercase tracking-wider text-zinc-400">
+          <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">
             Cover Image *
           </label>
           {imageUploaded ? (
-            <div className="mt-1 flex items-center gap-2 rounded-lg border border-[#dbbc80]/30 bg-black/30 px-3 py-2">
+            <div className="mt-1 flex items-center gap-2 rounded-lg border border-[#AEAEAA]/40 bg-white px-3 py-2">
               <img
                 src={getOptimizedCloudinaryUrl(form.image, 'THUMBNAIL')}
                 alt="cover"
                 loading="lazy"
-                className="h-9 w-12 rounded object-cover border border-white/10"
+                className="h-9 w-12 rounded object-cover border border-[#AEAEAA]/35"
               />
               <span className="text-xs text-green-400 font-medium">
                 Image uploaded ✓
@@ -269,7 +269,7 @@ function CreateCatalogPanel({
                   setForm((f) => ({ ...f, image: "" }));
                   setImageUploaded(false);
                 }}
-                className="ml-auto text-zinc-500 hover:text-red-400 transition-colors"
+                className="ml-auto text-[#5C5B57] hover:text-red-400 transition-colors"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -296,7 +296,7 @@ function CreateCatalogPanel({
           type="button"
           onClick={handleCreate}
           disabled={saving}
-          className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#770000] px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#880000] disabled:opacity-60 cursor-pointer"
+          className="mt-1 flex items-center justify-center gap-2 rounded-full bg-[#E85A0C] px-4 py-2.5 text-sm font-bold text-white transition-all hover:bg-[#cf4e08] disabled:opacity-60 cursor-pointer"
         >
           <Plus className="h-4 w-4" />
           {saving ? "Creating…" : "Create Catalog"}
@@ -375,25 +375,25 @@ export function AdminUploadModal({
   return (
     /* Full-screen backdrop */
     <div
-      className="fixed inset-0 z-[10000] flex items-start justify-center bg-black/80 backdrop-blur-md overflow-y-auto py-4 px-4"
+      className="fixed inset-0 z-[10000] flex items-start justify-center bg-[#292929]/55 backdrop-blur-md overflow-y-auto py-4 px-4"
       onClick={onClose}
     >
       {/* Modal card — stops click-through */}
       <div
-        className="relative w-full max-w-md rounded-2xl border border-[#530000]/50 bg-[#530000] text-[#FAF6F0] shadow-2xl my-auto"
+        className="relative w-full max-w-md rounded-2xl border border-[#AEAEAA]/50 bg-[#FAF9F6] text-[#292929] shadow-2xl my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ── STICKY HEADER (close button always visible) ── */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 rounded-t-2xl border-b border-[#530000]/30 bg-[#530000] px-5 pt-5 pb-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-3 rounded-t-2xl border-b border-[#AEAEAA]/30 bg-[#FAF9F6] px-5 pt-5 pb-4">
           <div className="min-w-0 flex-1">
-            <span className="rounded-full bg-[#530000]/50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+            <span className="rounded-full bg-[#E85A0C]/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#E85A0C]">
               Admin Manager
             </span>
-            <h3 className="mt-1.5 font-serif text-lg font-bold text-[#FAF6F0] leading-tight">
+            <h3 className="mt-1.5 font-serif text-lg font-bold text-[#292929] leading-tight">
               {title}
             </h3>
             {subtitle && (
-              <p className="text-xs text-[#dbbc80]/80 mt-0.5">{subtitle}</p>
+              <p className="text-xs text-[#5C5B57] mt-0.5">{subtitle}</p>
             )}
           </div>
 
@@ -401,7 +401,7 @@ export function AdminUploadModal({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-full bg-white/10 p-2.5 text-zinc-300 hover:bg-red-600/80 hover:text-white transition-all cursor-pointer"
+            className="shrink-0 rounded-full bg-[#F0EAE2] p-2.5 text-[#292929] hover:bg-red-600 hover:text-white transition-all cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />
@@ -409,7 +409,7 @@ export function AdminUploadModal({
         </div>
 
         {/* ── TAB BAR ── */}
-        <div className="flex border-b border-[#530000]/20 bg-black/20 px-5">
+        <div className="flex border-b border-[#AEAEAA]/30 bg-[#F0EAE2] px-5">
           {(
             [
               { key: "cover", label: "Change Cover" },
@@ -423,8 +423,8 @@ export function AdminUploadModal({
               onClick={() => setTab(key)}
               className={`px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer ${
                 tab === key
-                  ? "border-[#dbbc80] text-[#dbbc80]"
-                  : "border-transparent text-zinc-500 hover:text-zinc-300"
+                  ? "border-[#E85A0C] text-[#E85A0C]"
+                  : "border-transparent text-[#5C5B57] hover:text-[#292929]"
               }`}
             >
               {label}
@@ -440,12 +440,12 @@ export function AdminUploadModal({
             <>
               {/* Slide selector grid */}
               {slides && slides.length > 0 && onSelectSlide && (
-                <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
+                <div className="mt-4 rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2]/70 p-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#292929]">
                       Select Slide Number:
                     </span>
-                    <span className="text-[11px] font-medium text-white/70">
+                    <span className="text-[11px] font-medium text-[#5C5B57]">
                       Active: Slide {(currentSlideIndex ?? 0) + 1}
                     </span>
                   </div>
@@ -458,13 +458,13 @@ export function AdminUploadModal({
                           <button
                             type="button"
                             onClick={() => onSelectSlide(s.index)}
-                            className={`w-full flex flex-col items-center gap-1 rounded-xl p-1.5 border transition-all ${
+                            className={`w-full flex flex-col items-center gap-1 rounded-xl p-1.5 border transition-all cursor-pointer ${
                               isSelected
-                                ? "border-[#dbbc80] bg-[#530000] text-white shadow-lg ring-2 ring-[#dbbc80]/60 scale-[1.03]"
-                                : "border-white/10 bg-black/40 text-zinc-300 hover:border-white/30 hover:bg-black/60"
+                                ? "border-[#E85A0C] bg-[#E85A0C] text-white shadow-md ring-2 ring-[#E85A0C]/30 scale-[1.03]"
+                                : "border-[#AEAEAA]/40 bg-white text-[#292929] hover:border-[#E85A0C]/60 hover:bg-[#FAF9F6]"
                             }`}
                           >
-                            <div className="h-12 w-full overflow-hidden rounded-lg bg-black/50 border border-white/10">
+                            <div className="h-12 w-full overflow-hidden rounded-lg bg-[#F0EAE2] border border-[#AEAEAA]/35">
                               {s.imageUrl ? (
                                 <img
                                   src={getOptimizedCloudinaryUrl(s.imageUrl, 'THUMBNAIL')}
@@ -474,7 +474,7 @@ export function AdminUploadModal({
                                 />
                               ) : (
                                 <div className="h-full w-full flex items-center justify-center">
-                                  <ImageIcon className="h-4 w-4 text-zinc-600" />
+                                  <ImageIcon className="h-4 w-4 text-[#AEAEAA]" />
                                 </div>
                               )}
                             </div>
@@ -511,8 +511,8 @@ export function AdminUploadModal({
 
               {/* Current image preview */}
               {currentImageUrl && (
-                <div className="mt-4 flex items-center gap-3 rounded-xl border border-white/10 bg-black/20 p-3">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black/40">
+                <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2]/60 p-3">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-[#AEAEAA]/35 bg-white">
                     <img
                       src={getOptimizedCloudinaryUrl(currentImageUrl, 'THUMBNAIL')}
                       alt="Current Preview"
@@ -521,10 +521,10 @@ export function AdminUploadModal({
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-semibold text-[#dbbc80] uppercase tracking-wider">
+                    <p className="text-[11px] font-semibold text-[#E85A0C] uppercase tracking-wider">
                       Current Image
                     </p>
-                    <p className="truncate text-xs text-[#FAF6F0]/80 font-mono mt-0.5">
+                    <p className="truncate text-xs text-[#5C5B57] font-mono mt-0.5">
                       {currentImageUrl}
                     </p>
                   </div>
@@ -533,9 +533,9 @@ export function AdminUploadModal({
 
               {/* ── Edit Details: Title + Description ── */}
               {onUpdateDescription && (
-                <div className="mt-4 rounded-xl border border-white/10 bg-black/25 p-3">
+                <div className="mt-4 rounded-xl border border-[#AEAEAA]/35 bg-[#F0EAE2]/60 p-3">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#dbbc80]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#E85A0C]">
                       Edit Catalog Details
                     </span>
                   </div>
@@ -543,23 +543,23 @@ export function AdminUploadModal({
                   <div className="flex flex-col gap-2">
                     {/* Title field */}
                     <div>
-                      <label className="text-[10px] uppercase tracking-wider text-zinc-400">Title</label>
+                      <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">Title</label>
                       <input
                         type="text"
                         value={editTitle}
                         onChange={(e) => setEditTitle(e.target.value)}
-                        className="mt-1 w-full rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-sm text-white placeholder-zinc-600 focus:border-[#dbbc80]/40 focus:outline-none"
+                        className="mt-1 w-full rounded-lg bg-white border border-[#AEAEAA]/50 px-3 py-2 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/40 focus:outline-none"
                       />
                     </div>
 
                     {/* Description field */}
                     <div>
-                      <label className="text-[10px] uppercase tracking-wider text-zinc-400">Description</label>
+                      <label className="text-[10px] uppercase tracking-wider text-[#5C5B57]">Description</label>
                       <textarea
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
                         rows={3}
-                        className="mt-1 w-full resize-none rounded-lg bg-black/40 border border-white/10 px-3 py-2 text-sm text-white placeholder-zinc-600 focus:border-[#dbbc80]/40 focus:outline-none"
+                        className="mt-1 w-full resize-none rounded-lg bg-white border border-[#AEAEAA]/50 px-3 py-2 text-sm text-[#292929] placeholder-[#AEAEAA] focus:border-[#E85A0C]/40 focus:outline-none"
                       />
                     </div>
 
@@ -567,7 +567,7 @@ export function AdminUploadModal({
                       type="button"
                       onClick={handleSaveDescription}
                       disabled={savingDesc}
-                      className="self-end rounded-full bg-[#530000] px-4 py-1.5 text-[11px] font-bold text-white transition-all hover:bg-[#530000] disabled:opacity-60 cursor-pointer"
+                      className="self-end rounded-full bg-[#E85A0C] px-4 py-1.5 text-[11px] font-bold text-white transition-all hover:bg-[#E85A0C] disabled:opacity-60 cursor-pointer"
                     >
                       {savingDesc ? "Saving…" : "Save Details"}
                     </button>
@@ -581,7 +581,7 @@ export function AdminUploadModal({
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-[11px] font-semibold text-red-400 uppercase tracking-wider">Danger Zone</p>
-                      <p className="text-xs text-zinc-400 mt-0.5">
+                      <p className="text-xs text-[#5C5B57] mt-0.5">
                         {isCurrentCustom
                           ? "Permanently delete this custom catalog."
                           : "Delete this catalog from the services list."}
@@ -613,11 +613,11 @@ export function AdminUploadModal({
 
               {/* Reset / Cancel */}
               {onResetToDefault && (
-                <div className="mt-4 flex justify-between items-center pt-3 border-t border-[#770000]/30">
+                <div className="mt-4 flex justify-between items-center pt-3 border-t border-[#AEAEAA]/30">
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="flex items-center gap-1.5 text-xs text-[#DCC9B6] hover:text-white transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 text-xs text-[#5C5B57] hover:text-[#E85A0C] transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Reset to default</span>
@@ -625,7 +625,7 @@ export function AdminUploadModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="text-xs text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                    className="text-xs text-[#5C5B57] hover:text-[#292929] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
