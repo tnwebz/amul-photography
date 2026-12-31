@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- NOTE: Replace https://amul-photography.example.com with the finalized production domain before indexing -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <!-- Homepage -->
   <url>
-    <loc>https://amul-photography.example.com/</loc>
+    <loc>https://amulphotography.tnwebz.com/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -12,19 +11,19 @@
 
   <!-- Location Pages (Confirmed: Agaram & Arcot) -->
   <url>
-    <loc>https://amul-photography.example.com/locations</loc>
+    <loc>https://amulphotography.tnwebz.com/locations</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/locations/agaram</loc>
+    <loc>https://amulphotography.tnwebz.com/locations/agaram</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/locations/arcot</loc>
+    <loc>https://amulphotography.tnwebz.com/locations/arcot</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -32,55 +31,55 @@
 
   <!-- Portfolio Collection Pages -->
   <url>
-    <loc>https://amul-photography.example.com/collections/hindu_wedding</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/hindu_wedding</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/christian_wedding</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/christian_wedding</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/reception</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/reception</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/engagement</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/engagement</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/outdoor</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/outdoor</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/candid</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/candid</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/events</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/events</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/maternity</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/maternity</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://amul-photography.example.com/collections/model_shoot</loc>
+    <loc>https://amulphotography.tnwebz.com/collections/model_shoot</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>

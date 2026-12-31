@@ -26,8 +26,7 @@ export const BUSINESS_CONFIG = {
   instagramHref: 'https://www.instagram.com/amul__photography/',
   googleMapsHref: 'https://maps.app.goo.gl/jFqMyweDwoGWdqTN7?g_st=aw',
   logoPath: '/textures/Amul_Photography_Logo.png',
-  // Production domain is pending finalization; update VITE_SITE_URL before indexing/deployment
-  siteUrl: import.meta.env.VITE_SITE_URL || 'https://amul-photography.example.com',
+  siteUrl: import.meta.env.VITE_SITE_URL || 'https://amulphotography.tnwebz.com',
   cloudinaryFolder: 'amul-photography',
   developer: {
     name: 'TNWebz',
